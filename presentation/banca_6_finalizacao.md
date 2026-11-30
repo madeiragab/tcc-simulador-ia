@@ -6,7 +6,7 @@ Gabriel Madeira · Orientador: Ricardo Martins · Coorientador: Diego Penha
 > **Identidade visual**: manter o template das bancas anteriores.
 
 > **Mensagem central**: o Art3miz 0.1 foi construído a partir dos dados,
-> calibrado e avaliado em 7.000 partidas. A hipótese de eficiência confirma-se;
+> calibrado e avaliado em 28.400 partidas (11.000 no benchmark oficial). A hipótese de eficiência confirma-se;
 > a de superioridade competitiva, não. E essa distinção é o que dá seriedade ao
 > trabalho.
 
@@ -239,7 +239,8 @@ Mil partidas por modelo, três instâncias iguais por partida:
 
 | Modelo | Vitórias | Empates | Custo | **Strategic Score** |
 |---|---|---|---|---|
-| Aleatória | 0,000 | 100% | 2323 | 0,145 |
+| Aleatória | 0,000 | 100% | 2323 | 0,147 |
+| MCTS | 0,313 | 6,0% | 2301 | 0,435 |
 | Reativa | 0,312 | 6,5% | 437 | 0,473 |
 | Heurística | 0,295 | 11,6% | 777 | 0,438 |
 | **Art3miz 0.1** | **0,314** | **5,7%** | **379** | **0,497** |
@@ -387,7 +388,7 @@ configuração que descaracterizaria a métrica como instrumento multidimensiona
 4. **Um modelo de decisão com controle explícito** do compromisso qualidade-custo,
    que os modelos de referência não oferecem.
 5. **Evidência quantitativa** sobre o valor marginal do processamento em decisão
-   tática, obtida em 7.000 partidas controladas.
+   tática, obtida em 28.400 partidas controladas (11.000 no benchmark oficial).
 
 ---
 
@@ -397,8 +398,6 @@ configuração que descaracterizaria a métrica como instrumento multidimensiona
   confronto, em vez de mantê-lo fixo.
 - **Ambientes de maior escala**: onde o custo da busca cresce e a economia do
   regime econômico tende a se ampliar.
-- **Comparação com MCTS**: usado aqui apenas como referência teórica; incluí-lo
-  estenderia a curva de compromisso à região de alto custo e alta qualidade.
 
 ---
 
