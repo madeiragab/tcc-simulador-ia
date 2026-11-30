@@ -1,539 +1,613 @@
-# Banca 6 — Passo 03: Finalização e Resultados
+# Banca Final — Roteiro de Apresentação (15 minutos)
 
-**Roteiro de apresentação final** · Simulador Tático para Avaliação de IA
-Gabriel Madeira · Orientador: Ricardo Martins · Coorientador: Diego Penha
+**Simulador Tático para Avaliação de Inteligência Artificial: equilíbrio entre
+qualidade estratégica e custo computacional na tomada de decisão de agentes
+autônomos**
 
-> **Identidade visual**: manter o template das bancas anteriores.
-
-> **Mensagem central**: o Art3miz 0.1 foi construído a partir dos dados,
-> calibrado e avaliado em 28.400 partidas (11.000 no benchmark oficial). A hipótese de eficiência confirma-se;
-> a de superioridade competitiva, não. E essa distinção é o que dá seriedade ao
-> trabalho.
-
-> **Público desta banca**: um dos avaliadores **nunca viu o trabalho**. Regra de
-> ouro: **nenhum termo é usado sem ser explicado na primeira vez que aparece** —
-> em uma frase simples, de preferência com um exemplo do próprio jogo. Não
-> pressupor nada das bancas anteriores. O glossário no fim deste roteiro tem a
-> frase pronta para cada termo, e a seção "Termos por slide" diz onde cada um
-> precisa ser definido.
-
-> **Correções obrigatórias da Banca 5**: ver `banca_5_registro.md`. Os resultados
-> mostrados na Banca 5 eram de uma campanha sem o sensor de proximidade, e o
-> p-valor do roteiro vinha de outra execução. O Slide 3 abaixo trata disso.
+Gabriel Madeira Lourenço Silva · Orientador: Prof. Me. Ricardo Martins ·
+Coorientador: Diego Penha · Ciência da Computação — IFSULDEMINAS, Câmpus Muzambinho
 
 ---
 
-## Slide 1 — Capa
+## Como usar este roteiro
 
-**Avaliação Experimental de um Modelo Híbrido para Decisão Estratégica em
-Simulações de Combate Baseadas em Turnos**
+- **15 slides principais.** As falas somam ~1.100 palavras: uns 9 minutos lidas
+  direto, 12 a 13 com pausas e apontando para as tabelas. Os tempos ao lado de
+  cada slide são o orçamento máximo (14:30 no total). Ensaie com cronômetro.
+- Cada slide tem: **Na tela** (o que aparece), **Por quê** (a justificativa de
+  cada escolha — tem que aparecer no slide, em letra menor) e **Fala** (o texto
+  para falar, já no tamanho certo).
+- **Slides de reserva** (R1 a R9), depois do "Obrigado": contas detalhadas,
+  tabelas completas e testes estatísticos. Não são apresentados; ficam prontos
+  para abrir quando a banca perguntar.
+- **Se estourar o tempo no ensaio**, corte nesta ordem: a fala do slide 5 (deixe
+  só a tabela), depois o slide 12 inteiro (vira reserva).
+- Todos os números vêm da monografia final.
 
-Subtítulo: *Passo 03 — Art3miz 0.1 e Resultados Finais*
+**A história em três frases** (se esquecer tudo, lembre disto):
+
+1. Avaliar uma IA só por "quantas vezes ganhou" esconde *como* ela ganha e
+   *quanto processamento* gasta; construí um jogo que mede as duas coisas.
+2. A ideia óbvia para economizar não funciona neste tipo de jogo; o Art3miz 0.1
+   economiza decidindo *se vale a pena pensar* e andando barato quando não há o
+   que decidir.
+3. Ele é o mais eficiente contra cópias de si mesmo, mas perde contra os outros;
+   a economia vem mais do jeito barato de andar, e a nota medida num cenário não
+   prevê o outro.
 
 ---
 
-## Slide 2 — O percurso
+## Slide 1 — Capa (0:15)
 
-| Etapa | Entrega |
+**Na tela**: título, nome, orientador, coorientador, curso, 2026.
+
+**Fala**: "Boa tarde. Meu trabalho é sobre como medir se uma inteligência
+artificial decide bem — e quanto ela gasta para decidir."
+
+---
+
+## Slide 2 — O problema (0:45)
+
+**Na tela**:
+- Duas IAs, mesma taxa de vitória (~31%). Uma gasta **379** operações por
+  partida; a outra, **2.301**. Qual é melhor?
+- **Pergunta da pesquisa**: como avaliar a qualidade de uma IA considerando, ao
+  mesmo tempo, o valor das decisões e o custo de produzi-las?
+
+**Por quê**: em jogos, a IA de cada personagem tem uma fração de milissegundo por
+quadro — processamento é orçamento. Medir só vitória esconde esse custo.
+
+**Fala**: "Uma IA de jogo costuma ser julgada só pela taxa de vitória. Só que
+duas IAs podem vencer igual e uma gastar seis vezes mais processamento que a
+outra — esse exemplo é real, é do meu trabalho. Em jogos comerciais, cada
+personagem tem uma fração de milissegundo para decidir. Então a minha pergunta
+foi: como medir a qualidade de uma decisão levando em conta, ao mesmo tempo, o
+quanto ela vale e o quanto custa produzi-la?"
+
+---
+
+## Slide 3 — O jogo (1:15)
+
+**Na tela** — captura do simulador e, ao lado:
+
+| Regra | Por quê |
 |---|---|
-| Banca 3 | Protótipo e protocolo experimental proposto |
-| Banca 4 | Ambiente completo, instrumentação e **neutralidade validada** |
-| Banca 5 | Modelos de referência caracterizados e **o custo localizado** |
-| **Banca 6** | **Art3miz 0.1, calibração e resultados finais** |
+| Jogo novo, feito no Godot | Controle total sobre regras e medição; um jogo pronto não deixaria medir o custo |
+| Mapa 40 × 40, paredes e coberturas | Testado: partidas longas o bastante para manobrar e curtas o bastante para rodar 1.000 seguidas |
+| 3 agentes, todos contra todos | Mais de dois jogadores torna a decisão menos óbvia que um duelo |
+| Visão de 120°, até 8 casas, parede bloqueia | Uma IA que vê tudo aprende comportamentos irreais |
+| Sensor: direção e distância aproximadas do inimigo mais próximo | Sem ele, os agentes se perdiam e até 39% das partidas empatavam |
+| Tiro só em linha reta; cobertura só protege do lado de quem atira | Sem isso, qualquer ângulo contornaria a cobertura |
+| Dano fixo: 30, ou 20/10 atrás de cobertura; tiro sempre acerta | Sem sorte no combate, a diferença entre IAs não é azar |
+| Empate no turno 100 | Impede perseguições infinitas |
 
-*Fala*: 1 minuto. Para quem já acompanhou, é só o fio; para o avaliador novo, é o
-mapa da apresentação — dizer em uma frase o que cada banca entregou.
-
----
-
-## Slide 2.5 — O trabalho explicado do zero
-
-Para o avaliador que chega agora. Um slide, quatro blocos, cada um com uma imagem
-do simulador:
-
-- **O ambiente**: um jogo de combate por turnos num mapa quadriculado de 40 × 40
-  células, com paredes. Três agentes (jogadores controlados por IA) se enfrentam;
-  vence quem sobrar. Cada um vê só o que está à frente (cone de 120°, alcance de 8
-  células). Se ninguém vencer em 100 turnos, é empate.
-- **Os jogadores**: quatro "cérebros" diferentes — a IA Aleatória (sorteia uma
-  jogada), a Reativa (segue regras fixas do tipo "se vê inimigo, atira"), a
-  Heurística (dá nota a cada posição possível e escolhe a melhor) e o Art3miz 0.1,
-  o modelo proposto.
-- **O que se mede**: a qualidade da decisão (quem vence, quanto dano causa) e o
-  **custo** de decidir, contado em operações — quantas verificações o agente faz
-  para escolher a jogada. Contar operações, e não segundos, torna a medida
-  independente do computador.
-- **A pergunta**: dá para decidir quase tão bem gastando bem menos?
-
-*Fala*: devagar. Se o avaliador novo entender este slide, entende o resto.
+**Fala**: "Para isso, construí um jogo do zero, no motor Godot — assim eu
+controlo as regras e consigo medir tudo. É um combate por turnos num mapa de 40
+por 40 casas, com três jogadores controlados por IA, que chamo de agentes. Cada
+um só enxerga um leque de 120 graus à frente, porque uma IA que vê tudo não se
+parece com nenhum problema real. Para não se perderem, eles têm um sensor que dá
+só a direção aproximada do inimigo mais próximo. O tiro sempre acerta e o dano é
+fixo: não existe sorte no combate, então se uma IA vence mais, não foi azar.
+Se ninguém vencer em 100 turnos, é empate."
 
 ---
 
-## Slide 3 — Correção da Banca 5 e o ponto de partida
+## Slide 4 — Como o custo é medido e como os dados foram coletados (1:15)
 
-**Primeiro, uma correção** (apresentar de frente, sem minimizar):
+**Na tela**:
 
-Os resultados mostrados na Banca 5 vinham de uma campanha rodada **antes** de o
-ambiente ganhar o **sensor de proximidade** — uma "pista" que diz ao agente a
-direção aproximada do inimigo mais próximo, sem dar a posição exata. Sem essa
-pista, os agentes se perdiam no mapa e muitas partidas acabavam empatadas no
-limite de turnos (63% no confronto misto). Com o sensor, os empates caem para
-6,5% (Reativa) e 11,6% (Heurística). **Todos os números desta banca são do
-ambiente com sensor**, que é o oficial.
+**Custo = verificações de visão + casas examinadas na busca de caminho + posições
+avaliadas**
 
-Também corrigido: o p-valor citado na Banca 5 (0,034) era da campanha sem sensor;
-no ambiente oficial a heurística **não** vence significativamente mais que a
-reativa (p = 0,757). Explicar o que é p-valor antes de mostrar o número (ver
-glossário).
+**semente → partida sem gráficos → medidor de custo → CSV → testes estatísticos**
 
-**O achado que sobrevive à correção** e orientou o desenho do modelo:
+- 200 mapas para calibrar, 1.000 para avaliar — nunca se misturam
+- Cada lote grava uma pasta com todas as condições e uma linha por jogador por
+  partida, com o custo separado por tipo
+- **28.400 partidas** no total
 
-1. **76% do custo da heurística está na busca de caminho** (calcular por onde
-   andar), executada em todo turno — não na avaliação estratégica, que fica com
-   os outros 24% (sem sensor eram 84%; a conclusão é a mesma).
-2. A avaliação só agrega valor **durante o contato visual**; nos demais turnos, o
-   agente apenas se desloca.
+**Por quê**:
+- **Operações, não segundos**: segundos dependem do computador; operações dão o
+  mesmo número em qualquer máquina.
+- **O medidor só liga enquanto a IA decide**: mede-se o custo de *pensar*, não de
+  executar a jogada.
+- **Sementes**: o mesmo número gera o mesmo mapa, então todas as IAs jogam
+  exatamente os mesmos cenários e a diferença entre elas não é sorte de mapa.
+- **Bancos separados**: ajustar e medir nos mesmos mapas seria "decorar a prova".
+- **Custo separado por tipo**: é o que permite descobrir *onde* o custo está.
 
-**Consequência**: penalizar a avaliação não economizaria quase nada. O desenho
-precisa atacar outro ponto.
-
----
-
-## Slide 4 — A formulação original e seu limite
-
-A função proposta na Banca 3:
-
-**Score(A) = Valor(A) − λ × OperationCount(A)**
-
-Foi implementada e submetida a varredura de λ. **Resultado: nenhuma economia.**
-Custo estatisticamente igual ao da heurística, e eficácia um pouco pior.
-
-**Por quê** — e este é um resultado da pesquisa:
-
-Como avaliar qualquer posição custa praticamente o mesmo, sendo Custo(A) ≈ k para
-toda ação:
-
-**argmax[ Valor(A) − λk ] = argmax[ Valor(A) ]**
-
-O termo vira uma **constante somada a todas as candidatas** e não altera a
-escolha. Experimentalmente: λ = 0 e λ = 0,005 produziram resultados idênticos.
-
-**A penalização por ação só discrimina quando as ações diferem em custo entre si**
-— condição que este domínio não satisfaz.
-
-*Fala*: apresentar com confiança. Um resultado negativo bem demonstrado é
-contribuição científica: delimita a condição de aplicabilidade da formulação.
+**Fala**: "Para medir o custo de pensar eu não uso segundos, porque segundos
+dependem do computador. Eu conto operações: cada vez que a IA verifica se enxerga
+algo, cada casa que ela examina para descobrir por onde andar — isso se chama
+busca de caminho — e cada posição que ela avalia. O medidor só fica ligado
+enquanto a IA decide. Cada mapa nasce de um número, a semente, então todas as IAs
+jogam exatamente os mesmos mapas. Uso 200 mapas para ajustar e mil diferentes
+para medir, para não decorar a prova. Cada partida vira uma linha de dados com o
+custo separado por tipo. Foram 28 mil e 400 partidas."
 
 ---
 
-## Slide 4.5 — Isso tem nome na literatura: metarraciocínio
+## Slide 5 — Os cinco modelos comparados (0:45)
 
-O resultado do slide anterior **não é uma anomalia — é uma predição da teoria**.
+**Na tela**:
 
-Russell e Wefald, em *Principles of Metareasoning* (1991), estabelecem o
-princípio central:
-
-> Uma computação só tem valor na medida em que **altera a ação externa** que o
-> agente executaria.
-
-Descontar um custo uniforme de todas as candidatas não muda qual delas vence o
-*argmax* — logo, não pode ter efeito algum. O que medimos empiricamente é o que
-o arcabouço prevê analiticamente.
-
-**Linhagem teórica do trabalho**: Simon (1955) e a racionalidade limitada →
-Russell & Wefald (1991) e o valor da computação → Zilberstein (1996) e os
-algoritmos *anytime* → racionalidade computacional (Gershman, Horvitz e
-Tenenbaum, 2015).
-
-*Fala*: mencionar que Russell é o mesmo autor do livro-texto já citado no
-referencial. A reformulação do modelo não foi improviso — reencontrou um
-problema clássico.
-
----
-
-## Slide 5 — A reformulação
-
-Se o custo não distingue *ações*, ele distingue **procedimentos de decisão**.
-
-O agente delibera — executa a avaliação completa — se, e somente se:
-
-**ValorEmJogo − λ × CustoEstimado > 0**
-
-- **ValorEmJogo** = nº de inimigos visíveis × (Proximidade + Vulnerabilidade)
-- **CustoEstimado** = candidatas × custo unitário de avaliação
-
-Sem inimigos à vista, o valor em jogo é nulo: nunca compensa deliberar.
-
-**O parâmetro percorre todo o espectro**:
-λ = 0 → delibera sempre (≡ Heurística) · λ alto → nunca delibera (≡ Reativa)
-
----
-
-## Slide 6 — O regime econômico
-
-Quando não compensa deliberar, o agente se desloca por **passo guloso**:
-verifica apenas as células do próprio caminho (~4 operações) em vez de expandir
-toda a vizinhança alcançável (~25 nós).
-
-Duas salvaguardas preservam a qualidade:
-
-- **Caçar posição conhecida mantém a busca completa** — aproximação com propósito
-  justifica o gasto
-- **Recuo por obstáculo** — se o caminho barato trava, paga-se pela busca
-
-A economia é **medida, não presumida**: cada verificação do passo guloso é
-contabilizada pelo mesmo instrumento.
-
----
-
-## Slide 7 — Calibração de λ
-
-Varredura no banco de **200 sementes de calibração**, isolado do de avaliação:
-
-| λ | Taxa de vitória | Custo |
+| Modelo | Como decide | Por que está no estudo |
 |---|---|---|
-| 0 (delibera sempre) | 0,235 | 749 |
-| 0,002 | 0,235 | 752 |
-| **0,005** | **0,235** | **636** |
-| 0,01 | 0,220 | 570 |
-| 0,02 (quase nunca) | 0,215 | 526 |
+| Aleatória | Sorteia uma jogada | Piso: o pior possível |
+| Reativa | Regras fixas: atira se pode, senão se aproxima, senão procura | O jeito mais simples e barato que funciona |
+| Heurística | Dá uma nota a cada posição (vida, cobertura, proximidade, risco) e escolhe a maior | O jeito clássico de "pensar" em jogos; é o que o modelo proposto tenta baratear |
+| MCTS | Simula muitos futuros antes de jogar | O extremo caro |
+| **Art3miz 0.1** | Decide primeiro *se vale a pena* dar as notas | **O modelo proposto** |
 
-Comportamento **monotônico**: λ crescente compra economia com eficácia.
+**Por quê**: todos recebem a mesma visão e as mesmas regras, e quem aplica a
+jogada é o jogo, nunca a IA — então a única diferença é o jeito de decidir.
 
-**λ = 0,005 é o joelho da curva** — preserva a eficácia máxima já reduzindo 15%
-do custo. Acima disso, cada operação economizada custa vitórias.
-
-*Fala*: bom slide para gráfico de linha (custo e vitória em eixos opostos).
+**Fala**: "Comparei cinco modelos, do mais burro ao mais caro: um que sorteia,
+um de regras fixas, um que dá nota a cada posição possível — a heurística —, o
+MCTS, que simula futuros, e o meu modelo, o Art3miz. Todos jogam com as mesmas
+regras e a mesma visão, então a única diferença é o jeito de decidir."
 
 ---
 
-## Slide 8 — Correção da métrica composta
+## Slide 6 — O que eu queria provar, e o jogo é justo? (0:45)
 
-Durante a análise, detectou-se um defeito no **Strategic Score**: somava
-grandezas em escalas incompatíveis.
+**Na tela**:
 
-Contribuição real de cada termo, medida:
+**Dois modos de jogo**:
+- **Autoconfronto**: três cópias da mesma IA — mostra custo e estilo
+- **Confronto direto**: IAs diferentes na mesma partida — mostra quem vence quem
 
-| Termo | Peso nominal | Contribuição real |
+**Hipótese**:
+1. **Eficiência**: o Art3miz gasta bem menos que a heurística **sem jogar pior**,
+   nos dois modos
+2. **Superioridade**: o Art3miz vence mais no confronto direto
+
+**Jogo justo**: com três cópias da mesma IA, cada cor venceu cerca de ⅓
+(p entre 0,37 e 0,52 → nenhum viés)
+
+**Por quê**: em autoconfronto, qualquer IA vence ~⅓ por simetria — por isso a
+hipótese exige os dois modos. E antes de comparar IAs, era preciso provar que o
+próprio jogo não favorece ninguém.
+
+**Fala**: "Testei de dois jeitos: três cópias da mesma IA, o autoconfronto, e
+IAs diferentes na mesma partida, o confronto direto. Minha hipótese era que o
+Art3miz gastaria bem menos que a heurística sem jogar pior, nos dois modos, e que
+venceria mais no confronto direto. Antes disso, provei que o jogo é justo: com
+três cópias da mesma IA, cada cor venceu cerca de um terço, e o teste estatístico
+não achou viés."
+
+---
+
+## Slide 7 — A primeira ideia, e por que ela falhou (1:15)
+
+**Na tela**:
+
+**Nota(posição) = Valor − λ × Custo de avaliá-la** (λ = "preço" de cada operação)
+
+Resultado: **nenhuma economia** (1.287–1.308 operações contra 1.298 sem a
+fórmula).
+
+**Por quê falhou**:
+1. Para calcular a nota, a posição **já foi avaliada** — o gasto já aconteceu.
+2. Toda posição custa praticamente o mesmo. Subtrair o mesmo valor de todas não
+   muda qual é a maior: 0,9 / 0,7 / 0,4 menos 0,1 → 0,8 / 0,6 / 0,3.
+3. O custo nem está ali:
+
+| Onde está o custo da heurística | |
+|---|---|
+| **Busca de caminho** | **76%** |
+| Verificações de visão | 12% |
+| Avaliação das posições | 12% |
+
+**Fala**: "A primeira ideia foi a óbvia: descontar da nota de cada posição o
+custo de avaliá-la. Implementei, testei e não economizou nada. Por três motivos.
+Primeiro, quando eu calculo a nota, já paguei para avaliar. Segundo, toda posição
+custa quase o mesmo; se eu tiro o mesmo valor de todas, a maior continua sendo a
+maior. E terceiro, medindo, descobri que 76% do custo nem está na avaliação: está
+em calcular por onde andar. Esse é o primeiro resultado do trabalho: essa fórmula
+só funciona quando as opções custam diferente, o que não acontece aqui."
+
+---
+
+## Slide 8 — O modelo proposto: Art3miz 0.1 (1:30)
+
+**Na tela** — fluxograma (Figura 1 da monografia) e:
+
+**Pensa a fundo só se: ValorEmJogo − λ × CustoEstimado > 0**
+
+- **ValorEmJogo** = nº de inimigos à vista × (proximidade + vida já perdida)
+- **CustoEstimado** = ~25 posições a avaliar × custo de cada uma
+- Se pensa → avalia todas as posições, como a heurística
+- Se não → **passo guloso**: anda direto ao objetivo, olhando só o próprio
+  caminho (**3 a 6 operações em vez de ~25**)
+
+Exemplo (λ = 0,005, vida cheia, 1 inimigo): pensa se ele está a até 3 casas;
+sem inimigo à vista, nunca pensa.
+
+**Por quê de cada parte**:
+- **Decidir se pensa**, e não penalizar cada posição: é onde o custo pode
+  realmente ser evitado — antes de gastar (princípio do metarraciocínio, Russell e
+  Wefald, 1991).
+- **Inimigos, proximidade e vida perdida**: são o que torna um turno perigoso;
+  sem inimigo à vista, não há decisão tática a tomar.
+- **Passo guloso**: ataca a busca de caminho, onde estão os 76% do custo.
+- **λ = 0,005**: calibrado nos 200 mapas de ajuste; λ maiores economizam mais sem
+  diferença mensurável de vitórias, então λ é uma escolha de orçamento.
+
+**Fala**: "Se o custo não diferencia as posições, ele diferencia as maneiras de
+decidir. O Art3miz pergunta, a cada turno: vale a pena pensar agora? Ele compara
+o que está em jogo — quantos inimigos vê, quão perto estão, quanta vida ele já
+perdeu — com o custo de pensar. Se compensa, avalia todas as posições, como a
+heurística. Se não, anda direto para o objetivo olhando só o próprio caminho, o
+que chamo de passo guloso: de 3 a 6 operações, em vez de 25. Então ele tem dois
+jeitos de economizar: decidir quando pensar, e andar barato. Essa ideia de pensar
+sobre o próprio pensar se chama metarraciocínio."
+
+---
+
+## Slide 9 — A nota composta (0:45)
+
+**Na tela**:
+
+| Componente | Peso | Por que esse peso |
 |---|---|---|
-| Razão de dano | 20% | **0,85 – 1,12** |
-| Taxa de vitória | 30% | 0,07 – 0,10 |
-| **Custo** | **10%** | **0,0002** |
+| Vitória | 30% | O objetivo do jogo; o maior peso, mas não o único |
+| Dano causado ÷ recebido | 20% | Mostra se a IA domina a troca de tiros |
+| Uso de cobertura | 20% | Mostra se a IA usa o terreno |
+| Rapidez (empate conta como o pior caso) | 20% | Sobreviver sem decidir a partida não é jogar bem |
+| Custo | 10% | É a dimensão da pesquisa, mas não deve dominar a nota |
 
-A métrica media quase só razão de dano e era **cega à eficiência computacional** —
-justamente a dimensão central da pesquisa.
+Cada termo vai de 0 a 1 antes de somar.
 
-**Correção**: todos os termos normalizados a [0,1] antes da ponderação,
-**preservando exatamente os pesos originais**. Atua sobre a escala, não sobre a
-intenção — o que afasta qualquer suspeita de ajuste em favor do Art3miz 0.1.
+**Por quê**: a taxa de vitória sozinha não separa os modelos em autoconfronto
+(todos ficam em ~⅓). Os pesos são escolha minha — por isso testei 10.000
+combinações aleatórias: o Art3miz ficou em 1º em todas.
 
-Como a mudança recai sobre a agregação e não sobre a coleta, **todos os escores
-foram recalculados a partir dos dados brutos preservados**, sem repetir
-simulações.
+**Fala**: "Para medir jogar bem além de vencer, criei uma nota de zero a um:
+vitória pesa 30%, dano, cobertura e rapidez 20% cada, e custo 10%. Os pesos são
+escolha minha, então testei 10 mil combinações aleatórias de pesos, e o
+resultado não mudou em nenhuma."
 
 ---
 
-## Slide 9 — RESULTADO 1: autoconfronto
+## Slide 10 — Resultado 1: autoconfronto (1:00)
 
-Mil partidas por modelo, três instâncias iguais por partida:
+**Na tela**:
 
-| Modelo | Vitórias | Empates | Custo | **Strategic Score** |
+| Modelo | Vitórias | Empates | Custo por partida | Nota |
 |---|---|---|---|---|
-| Aleatória | 0,000 | 100% | 2323 | 0,147 |
-| MCTS | 0,313 | 6,0% | 2301 | 0,435 |
-| Reativa | 0,312 | 6,5% | 437 | 0,473 |
+| Aleatória | 0,000 | 100% | 2.323 | 0,147 |
+| MCTS | 0,313 | 6,0% | 2.301 | 0,435 |
 | Heurística | 0,295 | 11,6% | 777 | 0,438 |
+| Reativa | 0,312 | 6,5% | 437 | 0,473 |
 | **Art3miz 0.1** | **0,314** | **5,7%** | **379** | **0,497** |
 
-**O Art3miz 0.1 obtém o maior escore do estudo**, liderando quatro das cinco
-dimensões: vence mais, usa mais cobertura, decide mais rápido (29 turnos contra
-45 da heurística) e gasta **51% menos** que ela.
+**Maior nota e menor custo: 51% menos que a heurística.** A diferença de nota é
+estatisticamente real contra todos.
 
-Em eficiência — vitórias por mil operações — entrega **0,829 contra 0,380** da
-heurística: mais que o dobro.
+**Por quê essa leitura**: as vitórias são iguais por simetria, então o que separa
+os modelos é o custo e o estilo. Ressalva: por *decisão*, o Art3miz gasta um
+pouco mais que a reativa (22,3 contra 19,9); ele sai mais barato por partida
+porque termina as partidas antes.
+
+**Fala**: "Primeiro resultado, com três cópias de cada IA, mil partidas cada:
+todas que funcionam vencem cerca de um terço — é a simetria. O que as separa é o
+custo. O Art3miz tem a maior nota e o menor custo, metade do da heurística, e
+empata menos. Uma ressalva honesta: ele é mais barato por partida porque termina
+as partidas antes, não porque cada decisão seja mais barata que a da reativa."
 
 ---
 
-## Slide 10 — RESULTADO 2: confronto direto
+## Slide 11 — Resultado 2: confronto direto (1:00)
 
-| Métrica | Art3miz 0.1 | Heurística | Reativa |
+**Na tela**:
+
+| Na mesma partida | Art3miz 0.1 | Heurística | Reativa |
 |---|---|---|---|
-| Taxa de vitória | 0,225 | **0,339** | 0,330 |
-| Custo | **510** | 719 | 484 |
-| Strategic Score | 0,426 | 0,467 | **0,472** |
+| Vitórias | **0,225** | 0,339 | 0,330 |
+| Custo por partida | 510 | 719 | 484 |
 
-**Contra adversários que pagam o custo pleno da análise, o Art3miz 0.1 vence
-menos.**
+- O Art3miz **vence menos** que as duas (p < 0,001)
+- Gasta menos que a heurística, mas **não** menos que a reativa (p = 0,082)
+- **Perde porque recebe mais dano** (87,4 contra ~76 por partida), não porque ataca
+  menos (causa o mesmo dano)
+- Testei pensar sempre, corrigir um defeito de mira e trocar os pesos: **nenhum
+  mudou o resultado**
 
-A economia tem preço: ao pular a deliberação, o agente ocasionalmente deixa de
-encontrar a posição que a avaliação completa identificaria, e quem sempre delibera
-explora essa diferença ao longo da partida.
+**Por quê isso importa**: em autoconfronto a vitória é garantida pela simetria;
+**este é o teste de verdade da hipótese** — e ela não passa.
 
-*Fala*: apresentar sem hesitação. Omitir este slide seria o erro; apresentá-lo com
-clareza é o que dá credibilidade a todo o resto.
-
----
-
-## Slide 11 — Conclusões
-
-**1. A hipótese de eficiência confirma-se.**
-O Art3miz 0.1 opera com pouco mais da metade do custo da heurística e obtém o
-maior escore composto em condições simétricas. A formalização explícita do
-compromisso produz um agente mensuravelmente mais eficiente, e λ permite percorrer
-esse compromisso de forma previsível.
-
-**2. A hipótese de superioridade competitiva não se confirma.**
-Em confronto direto, vence menos que os modelos de referência.
-
-**3. A IA Reativa é um baseline notavelmente robusto.**
-Maior eficiência do confronto direto. Em ambientes com percepção limitada e
-horizonte curto, regras simples bem escolhidas são difíceis de superar — a
-sofisticação analítica precisa justificar o custo que impõe.
+**Fala**: "Segundo resultado: as três IAs na mesma partida. Aqui o Art3miz vence
+menos que as duas, e não gasta menos que a reativa. Ele causa o mesmo dano, mas
+recebe mais. Testei as explicações possíveis — fazer ele pensar sempre, corrigir
+um defeito de mira que encontrei, trocar os pesos — e nenhuma mudou o resultado.
+Como no autoconfronto a vitória é garantida pela simetria, este é o teste de
+verdade da hipótese. E ela não passa."
 
 ---
 
-## Slide 11.5 — Rigor estatístico
+## Slide 12 — Resultado 3: de onde vem a economia (1:00)
 
-Todas as afirmações comparativas foram submetidas a teste formal. O delineamento
-é **pareado** — todos os modelos enfrentam as mesmas *seeds* —, o que permite
-testes mais potentes que os de amostras independentes.
+**Na tela** — desligando uma parte de cada vez (autoconfronto):
 
-| Afirmação | Teste | Resultado |
+| Modelo | Custo | Nota |
 |---|---|---|
-| O ambiente é neutro | Qui-quadrado | χ² = 1,32 · p = 0,516 · **sem viés detectável** |
-| As taxas de vitória diferem | Qui-quadrado | χ² = 26,96 · **p < 0,001** |
-| Art3miz supera a heurística no escore | *Bootstrap* (IC 95%) | [0,479; 0,509] vs [0,421; 0,454] · **não se sobrepõem** |
-| Art3miz é mais barato que a heurística | t pareado | −208,5 ops · **p < 0,001** |
-| Heurística vence mais que a reativa | Binomial | p = 0,757 · **NÃO significativo** |
+| Heurística | 777 | 0,438 |
+| Art3miz pensando sempre (só o passo guloso) | 456 | 0,483 |
+| Art3miz 0.1 completo | 379 | 0,497 |
+| **Reativa + passo guloso** | **150** | **0,505** |
 
-*Fala*: dois pontos merecem destaque. A neutralidade do ambiente deixou de ser
-"os números parecem próximos" e passou a ser um teste com resultado. E a última
-linha corrige uma expectativa nossa: a heurística **não** se mostrou
-significativamente melhor que a reativa — apenas mais cara. Lembrar que na
-Banca 5 foi mostrado p = 0,034 para essa mesma comparação: aquele número era do
-ambiente sem sensor (ver Slide 3).
+- **81% da economia vem do passo guloso**; 19% vem de decidir quando pensar
+- A reativa com passo guloso fica **sem diferença detectável** na nota, com **60%
+  menos** operações
 
-Antes da tabela, explicar em uma frase cada teste (ver glossário): o que é
-p-valor, por que 0,05 é o limite, o que é um intervalo de confiança.
+**Por quê fazer isso**: o Art3miz tem dois mecanismos; sem desligar um de cada
+vez, não dá para saber qual economiza.
+
+**Fala**: "Terceiro resultado. Como o Art3miz tem dois mecanismos, desliguei um
+de cada vez. 81% da economia vem do passo guloso, o jeito barato de andar; só 19%
+vem de decidir quando pensar. E quando dei o mesmo passo guloso para a IA de
+regras fixas, ela ficou tão boa quanto o Art3miz, gastando 60% menos. O andar
+barato é o que importa, e ele funciona em outro modelo também."
 
 ---
 
-## Slide 11.6 — O espectro completo e o valor marginal da computação
+## Slide 13 — O que deu errado, e o que eu fiz (1:00)
 
-Com o MCTS implementado, o extremo caro deixa de ser teórico. Confronto de mil
-partidas:
+**Na tela**:
 
-| | MCTS | Heurística | Art3miz 0.1 |
+| O que deu errado | O que eu fiz |
+|---|---|
+| A primeira fórmula não economizava | Expliquei por quê e reformulei |
+| A nota composta somava sem normalizar: o custo pesava ~0,0002 em vez de 10% | Normalizei com os mesmos pesos e recalculei dos dados guardados |
+| A Banca 5 mostrou números de uma versão sem o sensor | Refiz tudo na versão oficial |
+| A calibração de λ foi feita antes do sensor | Recalibrei |
+| Defeito de mira no passo guloso (~1% dos tiros) | Corrigi numa variante: nada mudou |
+| Os pesos do Art3miz vieram dos mapas de avaliação | Rodei com pesos-padrão: nada mudou |
+| O Art3miz perde no confronto direto | Localizei a origem provável (passo guloso); o mecanismo exato ficou em aberto |
+
+**Por quê mostrar**: cada erro foi encontrado nos próprios dados e corrigido com
+dados — é isso que permite confiar no resto.
+
+**Fala**: "Quero ser direto sobre o que deu errado. A primeira fórmula não
+funcionou. A nota composta, na primeira versão, praticamente ignorava o custo,
+porque eu somava grandezas em escalas diferentes; corrigi mantendo os mesmos
+pesos. Os números da Banca 5 eram de uma versão antiga do jogo; refiz tudo.
+Achei um defeito de mira e um risco nos pesos; testei os dois e nada mudou. E o
+Art3miz perde no confronto direto: sei que vem do passo guloso, mas não descobri
+o mecanismo exato."
+
+---
+
+## Slide 14 — Conclusões (1:00)
+
+**Na tela**:
+
+**A hipótese**:
+- **Eficiência**: confirmada só no autoconfronto
+- **Superioridade**: não confirmada
+
+**O que a pesquisa encontrou**:
+1. **O custo de decidir está em calcular por onde andar** (76%), não em avaliar
+   as jogadas — por isso penalizar cada jogada não economiza.
+2. **A nota medida num cenário não prevê o outro**: o passo guloso sobe a nota no
+   autoconfronto (0,438 → 0,483) e derruba as vitórias no confronto direto
+   (0,315 → 0,233).
+3. **Regras iguais para todos não são neutras**: o sensor ajudou mais quem menos
+   pensa — o custo da reativa caiu 50%, o da heurística 37%.
+
+**Fala**: "Concluindo. A hipótese de eficiência se confirma só no autoconfronto,
+e a de superioridade não se confirma. Mas a pesquisa encontrou três coisas: que o
+custo de decidir está em calcular por onde andar, e por isso a ideia óbvia não
+funciona; que uma nota medida num cenário não prevê o desempenho no outro; e que
+uma regra igual para todos, como o sensor, pode favorecer um estilo de IA. O
+Art3miz foi o modelo de teste: foi desmontando a economia dele que eu achei o que
+importa."
+
+---
+
+## Slide 15 — Encerramento (0:20)
+
+**Na tela**:
+
+> O trabalho não mostra que o Art3miz 0.1 é o melhor jogador. Mostra que o
+> equilíbrio entre qualidade e custo de decidir é **mensurável**, e que a economia
+> depende de **onde** o custo está.
+
+`github.com/madeiragab/tcc-simulador-ia` — código, dados e demonstração no
+navegador.
+
+**Fala**: "Tudo está público: o código, os dados e uma demonstração que roda no
+navegador. Obrigado."
+
+---
+
+# Slides de reserva — só se a banca perguntar
+
+## R1 — Como a heurística dá a nota e como aprende
+
+**Nota = 0,1 × Vida + 0,3 × Cobertura + 0,5 × Proximidade − 0,2 × Risco + Movimentação**
+
+| Termo | Cálculo | Peso | Por quê |
 |---|---|---|---|
-| WinRate | **0,379** | 0,292 | 0,236 |
-| Custo | 2794 | 681 | **471** |
-| Eficiência (vit./mil ops) | 0,136 | 0,429 | **0,501** |
+| Vida | fração da vida restante | 0,1 | Ajusta o comportamento ao próprio estado |
+| Cobertura | 0 / 0,5 leve / 1 pesada | 0,3 | Reduz dano recebido |
+| Proximidade | 1 ÷ distância ao inimigo mais próximo | 0,5 | Sem se aproximar não há como vencer |
+| Risco | fração dos inimigos visíveis que veem a posição | −0,2 | Evita posições expostas |
+| Movimentação | +0,2 por casa andada; −0,2 se já esteve lá | fixo | Impede ficar parado entrincheirado |
 
-**Quanto custa cada vitória adicional:**
+Exemplo: andou 3 casas, cobertura pesada, inimigo a 4 casas, 1 de 2 inimigos
+vendo, vida cheia → 0,1 + 0,3 + 0,125 − 0,1 + 0,6 = **1,025**.
 
-- Art3miz → Heurística: ≈ **3.750 operações**
-- Heurística → MCTS: ≈ **24.300 operações**
+**Aprendizado (subida de encosta)**: +3 por vitória, −1 por empate, −3 por
+derrota. Joga 25 partidas com um conjunto de pesos; se a média superar a melhor,
+adota. Depois testa uma variação de ±0,05. O empate é penalizado porque
+sobreviver sem decidir não é eficácia.
 
-Retorno fortemente decrescente. Este número é a tese do trabalho em uma linha:
-não existe modelo melhor em absoluto — existe um compromisso, e ele é mensurável.
+Pesos iniciais do Art3miz (0,092 / 0,307 / 0,495 / −0,228): herdados desse
+aprendizado. Trocados pelos padrão → 0,223 contra 0,225 de vitórias, sem
+diferença.
 
----
+## R2 — As fórmulas do Art3miz, com contas
 
-## Slide 11.7 — Generalização e a faixa de aplicabilidade
+- **ValorEmJogo = n × (1 ÷ distância mínima + fração da vida perdida)**
+- **CustoEstimado = 25 × (n + 1)** (≈25 posições; cada uma custa uma verificação
+  de visão por inimigo + a avaliação)
+- **Pensa se ValorEmJogo − 0,005 × CustoEstimado > 0**
 
-Replicação em três escalas de mapa:
+| Situação (vida cheia) | Conta | Pensa? |
+|---|---|---|
+| 1 inimigo a 3 casas | 1/3 = 0,333 > 0,005 × 50 = 0,25 | Sim |
+| 1 inimigo a 4 casas | 1/4 = 0,25, não é > 0,25 | Não |
+| 2 inimigos | 2/d > 0,005 × 75 = 0,375 → d ≤ 5 | Até 5 casas |
+| Nenhum inimigo à vista | n = 0 | Nunca |
 
-| Escala | Economia sobre a Heurística |
+Passo guloso: 3 a 6 operações contra ~25. Duas exceções: caçar um lugar onde um
+inimigo já foi visto usa a busca completa; se o caminho barato trava, paga-se a
+busca completa.
+
+Ressalva: o ValorEmJogo mede o quanto a situação é perigosa, não o quanto pensar
+mudaria a decisão (que é o que a teoria pede). É uma aproximação barata.
+
+## R3 — Calibração de λ (200 mapas de ajuste, Art3miz contra duas reativas)
+
+| λ | Vitórias | IC 95% | Custo |
+|---|---|---|---|
+| 0 | 0,265 | [0,209; 0,330] | 505 |
+| 0,005 (adotado) | 0,275 | [0,218; 0,341] | 458 |
+| 0,01 | 0,270 | [0,213; 0,335] | 408 |
+| 0,02 | 0,260 | [0,204; 0,325] | 367 |
+| 0,05 | 0,250 | [0,195; 0,314] | 269 |
+
+O custo cai sempre; as faixas de vitória se sobrepõem em todos → nenhuma diferença
+distinguível. λ = 0,005 foi mantido para comparar com a campanha original.
+
+## R4 — A nota composta, com a conta
+
+| Métrica | Como é calculada | Normalização |
+|---|---|---|
+| Vitória (WR) | vitórias ÷ partidas | já está de 0 a 1 |
+| Dano (DR) | dano causado ÷ max(dano recebido, 1) | DR ÷ (1 + DR) |
+| Cobertura (CU) | fração dos turnos terminados com cobertura ao lado | já está de 0 a 1 |
+| Rapidez (TTV) | média de turnos das vitórias; empate = 100 | (100 − TTV) ÷ 100 |
+| Custo | média de operações por partida | 1.000 ÷ (1.000 + custo) |
+
+Art3miz em autoconfronto: 0,30 × 0,314 + 0,20 × (5,18 ÷ 6,18) + 0,20 × 0,104 +
+0,20 × 0,707 + 0,10 × (1.000 ÷ 1.379) = 0,094 + 0,168 + 0,021 + 0,141 + 0,073 ≈
+**0,497**.
+
+Sem normalizar, o termo de custo contribuía ~0,0002 — uns quatro mil vezes menos
+que os 10% pretendidos.
+
+## R5 — Testes estatísticos
+
+| Pergunta | Teste | Resultado-chave |
+|---|---|---|
+| O jogo é justo? | Qui-quadrado | Reativa: 306/328/301 → χ² = 1,32, p = 0,52 |
+| A vence mais que B? | Binomial (só partidas que A ou B venceu) + correção de Holm | Heurística × Art3miz: 339 de 564 → p < 0,001 |
+| Heurística vence mais que reativa? | Binomial + Holm | p = 0,757 → não |
+| A gasta menos que B? | t pareado (mapa a mapa) | Art3miz × heurística: −208,5; p < 0,001 |
+| Nota maior? | Bootstrap pareado (2.000 sorteios de sementes) | Art3miz − heurística: 0,059 [0,047; 0,071] |
+| Uma variante mudou algo? | McNemar (mesmas sementes) | Pensar sempre: +21/−13 partidas, p = 0,229 |
+
+Holm: com várias comparações juntas, o menor p-valor é multiplicado por 3, o
+seguinte por 2 e o último por 1 — para não achar diferença por acaso.
+
+## R6 — Por que o Art3miz perde (detalhe)
+
+| No confronto direto | Art3miz | Heurística | Reativa |
+|---|---|---|---|
+| Dano causado | 82,9 | 75,5 | 82,0 |
+| Dano recebido | 87,4 | 76,3 | 76,8 |
+| Eliminado em | 68,7% | 57,0% | 58,2% |
+
+| Variante (mesmos 1.000 mapas) | Vitórias | p (McNemar) |
+|---|---|---|
+| Original | 0,225 | — |
+| Pensa sempre que vê inimigo (λ = 0) | 0,233 | 0,229 |
+| Mira corrigida | 0,225 | 1,000 |
+| Mira corrigida + pensar quando exposto | 0,230 | 0,383 |
+| Pesos-padrão | 0,223 | 0,500 |
+
+O Art3miz pensando sempre difere da heurística quase só no passo guloso, e vence
+0,233 contra 0,315 dela (p = 0,001) → o passo guloso é a origem provável. Mas ele
+termina exposto 27,4% dos turnos, quase como a reativa (26,2%), que não perde — o
+mecanismo ficou em aberto.
+
+## R7 — MCTS e tamanho do mapa
+
+| Confronto direto | MCTS | Heurística | Art3miz |
+|---|---|---|---|
+| Vitórias | 0,379 | 0,292 | 0,236 |
+| Custo | 2.794,5 | 680,8 | 471,0 |
+
+Cada vitória a mais: Art3miz → heurística ≈ 3.750 operações; heurística → MCTS ≈
+24.300. O retorno de pensar mais cai rápido.
+
+| Mapa | Economia do Art3miz sobre a heurística |
 |---|---|
-| 25×25 | −16% |
-| 40×40 | −29% |
-| **60×60** | **−49%** |
+| 25 × 25 | 16% |
+| 40 × 40 | 29% |
+| 60 × 60 | 49% |
 
-**A economia triplica com a escala** — coerente com o mecanismo: mapas maiores
-têm mais turnos sem contato, e é aí que a deliberação é dispensada.
+Mapa maior → mais turnos sem contato → mais passo guloso. Em 25 × 25, a reativa é
+mais barata e vence mais.
 
-**Mas há um limite honesto**: em 25×25 a IA Reativa é *simultaneamente* mais
-barata e mais eficaz que o modelo proposto. Em ambientes pequenos, onde toda
-situação é crítica, não há o que economizar.
+## R8 — Os resultados dependem das minhas escolhas?
 
-*Fala*: apresentar a limitação de frente. Delimitar a faixa de aplicabilidade de
-um modelo é resultado, não fraqueza — e mostra domínio sobre o próprio trabalho.
+- **Pesos da nota**: 1º lugar do Art3miz com pesos iguais, ênfase em vitória, em
+  economia, sem o termo de custo, ±50% em cada peso e 10.000 combinações
+  aleatórias. Só empata com o MCTS se 100% do peso for vitória.
+- **Peso das operações**: se uma verificação de visão valer 8 casas examinadas, a
+  parte do passo guloso cai de 81% para 50%, e a economia sobre a heurística de
+  51% para ~32%. Diminui, mas não some.
+- **Reprodutibilidade**: o confronto direto, rodado de novo, bateu linha a linha.
 
----
+## R9 — Coleta de dados e limitações
 
-## Slide 11.8 — Os pesos da métrica são arbitrários?
+Arquivos de cada lote: `manifest.txt` (todas as condições), `partidas.csv` (uma
+linha por jogador por partida), `resumo.csv` (médias e nota), `aprendizado.csv`
+(cada ajuste de pesos), `turnos.csv` (opcional, turno a turno). 28.400 partidas:
+11.000 oficiais + 17.400 complementares (6.000 delas são reexecuções idênticas
+para gravar turno a turno). Estatística feita no simulador e conferida em Python.
 
-Crítica legítima: por que 30/20/20/20/10? Resposta empírica, não retórica.
-
-| Exame | Resultado |
-|---|---|
-| 6 ponderações alternativas (incl. todas iguais) | Art3miz lidera em **todas** |
-| 10.000 vetores aleatórios do simplex | Art3miz lidera em **100%** |
-| Perturbação de cada peso em ±50% | Liderança **não muda** |
-| Peso necessário para trocar o líder | **97%** concentrado em vitória |
-
-A liderança só se desfaz sob concentração extrema de peso numa única dimensão —
-configuração que descaracterizaria a métrica como instrumento multidimensional.
-
----
-
-## Slide 12 — Contribuições do trabalho
-
-1. **Um ambiente de avaliação** determinístico, reprodutível e com neutralidade
-   comprovada — reutilizável por outras pesquisas, publicamente disponível.
-2. **Uma metodologia de medição de custo** independente de hardware, por contagem
-   de operações.
-3. **Um resultado negativo bem delimitado**: a formulação direta do compromisso é
-   inerte quando as ações têm custo uniforme.
-4. **Um modelo de decisão com controle explícito** do compromisso qualidade-custo,
-   que os modelos de referência não oferecem.
-5. **Evidência quantitativa** sobre o valor marginal do processamento em decisão
-   tática, obtida em 28.400 partidas controladas (11.000 no benchmark oficial).
+Limitações: cada operação vale 1; custo médio, não o pior caso; sempre três
+agentes e um gênero de jogo; MCTS simplificado (inimigos parados nas simulações);
+uma trajetória de aprendizado por lote.
 
 ---
 
-## Slide 13 — Trabalhos futuros
+## Perguntas prováveis da banca
 
-- **λ adaptativo**: ajustar o parâmetro ao longo da partida conforme a fase do
-  confronto, em vez de mantê-lo fixo.
-- **Ambientes de maior escala**: onde o custo da busca cresce e a economia do
-  regime econômico tende a se ampliar.
+**"Então o Art3miz falhou?"** Como jogador competitivo, sim, e eu mostro isso.
+Como instrumento de pesquisa, não: foi desmontando a economia dele que descobri
+que ela vem do passo guloso e que a nota em autoconfronto não prevê o confronto
+direto. → R6
 
----
+**"Se a reativa com passo guloso é tão boa, para que o Art3miz?"** Ela só existe
+porque o Art3miz foi desmontado. A conclusão honesta é que o mecanismo que
+importa é o andar barato, e ele é transferível.
 
-## Slide 14 — Encerramento
+**"Por que mudou a fórmula no meio?"** Porque medi que a original não fazia nada
+e mostrei por quê. → slide 7
 
-> O trabalho não demonstra que o Art3miz 0.1 seja o melhor jogador.
-> Demonstra que o compromisso entre qualidade estratégica e custo computacional
-> é **mensurável, controlável e explicitável como decisão de projeto** — e que,
-> sob avaliação multidimensional, o Art3miz 0.1 apresenta o melhor
-> desempenho global do conjunto avaliado.
+**"De onde vieram os pesos?"** Heurística: R1. Nota composta: escolha minha,
+testada contra 10.000 alternativas → R8.
 
-Repositório público: `github.com/madeiragab/tcc-simulador-ia`
+**"A correção da nota não favoreceu seu modelo?"** Mudou só a escala; os pesos são
+os do projeto, e o Art3miz lidera até sem o termo de custo. → R4, R8
 
----
+**"E o sobreajuste?"** 200 mapas para ajustar, 1.000 para medir; os pesos herdados
+foram testados e descartados. → R1, R3
 
-## Slide 15 — Perguntas
+**"O custo em operações não é artificial?"** É uma simplificação assumida e
+quantificada. → R8
 
----
+**"Por que os números mudaram desde a Banca 5?"** A Banca 5 usou, por engano, uma
+campanha anterior ao sensor (inclusive o p = 0,034). Na versão oficial, a
+heurística não vence mais que a reativa (p = 0,757). Onde está o custo não mudou:
+84% de busca de caminho sem sensor, 76% com.
 
-## Antecipação de perguntas da banca
-
-**"Então o Art3miz 0.1 falhou?"**
-Não. A hipótese central — eficiência — confirmou-se: maior escore composto, metade
-do custo, menor taxa de empates. O que não se confirmou foi a superioridade em
-confronto direto, que era secundária. A hipótese registrada no projeto falava em
-*evitar escolhas excessivamente complexas mantendo bom nível estratégico* — foi
-exatamente o que ocorreu.
-
-**"Por que mudou a fórmula no meio do trabalho?"**
-Não mudei por conveniência: medi que a original era inerte e demonstrei
-formalmente por quê. A reformulação mantém o mesmo princípio — valor contra custo
-— aplicado no nível onde ele de fato discrimina.
-
-**"A correção da métrica não favoreceu seu modelo?"**
-A correção alterou apenas a escala dos termos; **os pesos permaneceram os
-originais**. E foi motivada por um defeito objetivo: o termo de custo contribuía
-com 0,0002 quando deveria valer 10%. Todos os modelos foram recalculados com a
-mesma fórmula, a partir dos mesmos dados brutos.
-
-**"Como garante que não houve sobreajuste na calibração?"**
-Bancos de sementes disjuntos: 200 para calibrar, 1000 para avaliar. O modelo nunca
-viu, durante o ajuste, os cenários em que foi medido.
-
-**"Qual a aplicação prática disso?"**
-Qualquer sistema com orçamento de processamento restrito: jogos comerciais com
-limite de tempo por quadro, robótica embarcada, simulações em larga escala. O
-modelo oferece um controle de projeto — escolher deliberadamente quanto
-desempenho se troca por economia — que os modelos de referência não têm.
-
-**"Por que os resultados mudaram desde a Banca 5?"**
-Porque a Banca 5 usou, por engano, uma campanha anterior ao sensor de
-proximidade. Os números corretos são os do ambiente oficial, com sensor. A
-conclusão central não mudou: o custo da heurística está na busca de caminho, e
-ela não vence significativamente mais que a reativa. Detalhes em
-`banca_5_registro.md`.
-
----
-
-## Termos por slide (o que definir antes de usar)
-
-| Slide | Definir antes de usar |
-|---|---|
-| 2.5 | agente, turno, empate, cone de visão, operação / Operation Count |
-| 3 | sensor de proximidade, busca de caminho, p-valor |
-| 4 | função de pontuação, λ (lambda), argmax |
-| 4.5 | metarraciocínio, racionalidade limitada |
-| 5 | deliberar, ValorEmJogo, CustoEstimado |
-| 6 | passo guloso, regime econômico |
-| 7 | *seed* e banco de calibração × banco de avaliação, "joelho da curva" |
-| 8 | Strategic Score, normalização |
-| 9 | autoconfronto, taxa de vitória, eficiência (vitórias por mil operações) |
-| 10 | confronto direto |
-| 11.5 | teste pareado, qui-quadrado, binomial, t pareado, *bootstrap*, intervalo de confiança |
-| 11.6 | MCTS, valor marginal |
-| 11.7 | generalização / escala de mapa |
-| 11.8 | simplex (pesos aleatórios que somam 1) |
-
----
-
-## Glossário — a frase pronta para cada termo
-
-- **Agente**: um jogador controlado por uma IA. Cada partida tem três.
-- **Turno**: uma rodada em que cada agente faz uma jogada (mover, atirar). Uma
-  partida tem no máximo 100.
-- **Empate**: a partida chega ao turno 100 com mais de um agente vivo.
-- **Cone de visão**: o agente só enxerga um leque de 120° à sua frente, até 8
-  células, e paredes bloqueiam.
-- **Sensor de proximidade**: uma pista grosseira — a direção aproximada (uma de
-  oito) e se o inimigo mais próximo está perto, médio ou longe (até 15 células).
-  Nunca a posição exata. Atravessa paredes. Igual para todas as IAs.
-- **Operation Count (custo)**: a soma de três contadores — verificações de linha
-  de visão, células examinadas para calcular caminhos e posições avaliadas.
-  Mede o "esforço de pensar" sem depender da velocidade do computador.
-- **Busca de caminho**: o cálculo de por onde o agente pode andar até um destino
-  desviando das paredes. É a parte mais cara da decisão.
-- **IA Aleatória / Reativa / Heurística**: sorteia uma jogada válida / segue
-  regras fixas em ordem (atirar, aproximar, procurar) / dá uma nota a cada
-  posição alcançável e escolhe a maior.
-- **Art3miz 0.1**: o modelo proposto. Decide, a cada turno, se vale a pena pensar
-  a fundo (como a Heurística) ou agir barato (como a Reativa).
-- **λ (lambda)**: o "preço" que o modelo atribui a cada operação. λ = 0: pensar é
-  de graça, sempre pensa. λ alto: pensar é caro, quase nunca pensa.
-- **argmax**: "escolher a opção de maior nota".
-- **Deliberar**: rodar a avaliação completa de todas as posições antes de agir.
-- **Passo guloso**: andar uma casa na direção do objetivo sem calcular o caminho
-  inteiro — barato, mas pode travar em parede.
-- **Metarraciocínio**: pensar sobre o próprio pensar — decidir se vale a pena
-  gastar processamento numa decisão.
-- **Seed (semente)**: o número que gera um mapa. A mesma semente sempre gera o
-  mesmo mapa, então todas as IAs jogam exatamente os mesmos cenários.
-- **Banco de calibração × banco de avaliação**: 200 mapas usados para ajustar
-  parâmetros e 1.000 mapas, diferentes, usados para medir. Evita "decorar a
-  prova".
-- **Autoconfronto**: três cópias da mesma IA jogando entre si. Mostra o
-  comportamento e o custo de cada modelo em condições iguais.
-- **Confronto direto**: IAs diferentes na mesma partida. Mostra quem vence quem.
-- **Taxa de vitória**: fração das partidas que aquele agente venceu.
-- **Strategic Score**: nota única de 0 a 1 que combina vitória (30%), dano,
-  cobertura, rapidez (20% cada) e custo (10%).
-- **Normalização**: colocar cada termo na mesma escala (0 a 1) antes de somar,
-  para que os pesos valham o que dizem.
-- **p-valor**: a chance de ver uma diferença desse tamanho só por sorte, se na
-  verdade não houvesse diferença nenhuma. Abaixo de 0,05 (5%), considera-se que
-  a diferença é real ("significativa").
-- **Teste pareado**: compara os modelos nos mesmos mapas, partida a partida, o
-  que elimina a sorte do cenário.
-- **Qui-quadrado**: testa se vitórias estão distribuídas de forma diferente do
-  esperado (por exemplo, se uma cor de jogador vence mais).
-- **Binomial condicional**: olhando só as partidas em que A ou B venceu, testa se
-  A venceu mais que metade delas.
-- **t pareado**: testa se a diferença média de custo entre dois modelos, mapa a
-  mapa, é diferente de zero.
-- **Bootstrap e intervalo de confiança (IC 95%)**: reamostrar os resultados
-  milhares de vezes para obter a faixa onde o valor real provavelmente está. Se
-  as faixas de dois modelos não se sobrepõem, a diferença é real.
-- **MCTS (Monte Carlo Tree Search)**: técnica que simula muitos futuros possíveis
-  antes de jogar. Joga melhor, mas custa muito mais.
-- **Valor marginal**: quanto se ganha a mais por cada unidade a mais de esforço.
-- **Simplex**: o conjunto de todas as combinações de pesos que somam 100%.
+**"Qual a aplicação prática?"** Qualquer sistema com orçamento de processamento:
+IA de jogos, robótica embarcada, simulações grandes. O passo guloso é um "nível
+de detalhe" aplicado ao deslocamento.
