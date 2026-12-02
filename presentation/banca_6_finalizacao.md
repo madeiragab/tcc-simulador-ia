@@ -12,7 +12,7 @@ Coorientador: Diego Penha · Ciência da Computação — IFSULDEMINAS, Câmpus 
 ## Como usar este roteiro
 
 - **20 slides**, uma ideia por slide, contando os agradecimentos. Tempo estimado:
-  **13:55**, falando com calma. Ensaie com cronômetro.
+  **14:35**, falando com calma. Ensaie com cronômetro.
 - Cada slide tem **Na tela** (o que aparece) e **Fala** (o que falar). A fala é a
   mesma das anotações do apresentador no .pptx.
 - Não há slides de reserva: cada slide traz no rodapé a fonte (seção/tabela da
@@ -23,7 +23,7 @@ Coorientador: Diego Penha · Ciência da Computação — IFSULDEMINAS, Câmpus 
 
 ## Slide 1 — Capa (0:20)
 
-**Na tela**: título, nome, orientador, coorientador, curso, logo do IFSULDEMINAS, 2026.
+**Na tela**: título, nome, orientador, coorientador, curso, logo do IFSULDEMINAS, 2026, e a foto da família (com a Maria Isabel bebê).
 
 **Fala**: "Boa tarde. Meu trabalho é sobre como medir se uma inteligência artificial decide bem — e quanto ela gasta para decidir."
 
@@ -49,7 +49,7 @@ Coorientador: Diego Penha · Ciência da Computação — IFSULDEMINAS, Câmpus 
 
 **Na tela**: desenho do mapa e três itens: 3 IAs todos contra todos · cada uma vê pouco · sem sorte; nota com RUSSELL; NORVIG, 2021.
 
-**Fala**: "Construí um jogo do zero, no motor Godot. É um combate por turnos num mapa de 40 por 40 casas, com três jogadores controlados por IA. Na classificação de Russell e Norvig, o ambiente é parcialmente observável: cada um só enxerga um leque de 120 graus à frente, porque uma IA que vê tudo não se parece com nenhum problema real. E não existe sorte: o tiro sempre acerta e o dano é fixo. Então, se uma IA vence mais, não foi azar."
+**Fala**: "Construí um jogo do zero, no motor Godot. É um combate por turnos num mapa de 40 por 40 casas, com três jogadores controlados por IA. Na classificação de Russell e Norvig, o ambiente é parcialmente observável: cada um só enxerga um leque de 120 graus à frente, porque uma IA que vê tudo não se parece com nenhum problema real. E não existe sorte: o tiro sempre acerta e o dano não tem sorteio: só a cobertura o reduz. Então, se uma IA vence mais, não foi azar."
 
 ---
 
@@ -73,7 +73,7 @@ Coorientador: Diego Penha · Ciência da Computação — IFSULDEMINAS, Câmpus 
 
 **Na tela**: Aleatória · Reativa · Heurística (Utility AI) · MCTS simplificado · Art3miz 0.1 (modelo de teste).
 
-**Fala**: "Comparei cinco IAs, da mais simples à mais cara: uma que sorteia; uma de regras fixas; a heurística, que é a técnica de Utility AI usada em jogos comerciais; um MCTS simplificado, com 60 iterações, que serve de referência de custo alto; e o Art3miz, o modelo de teste deste trabalho. Todas jogam com as mesmas regras, então a única diferença é o jeito de decidir."
+**Fala**: "Comparei cinco IAs, da mais simples à mais cara: uma que sorteia; uma de regras fixas; a heurística, que é a técnica de Utility AI usada em jogos comerciais; um MCTS simplificado, com 60 iterações, que serve de referência de custo alto; e o Art3miz, o modelo de teste deste trabalho. Todas jogam com as mesmas regras, então a diferença está no jeito de decidir e de se deslocar."
 
 ---
 
@@ -81,23 +81,23 @@ Coorientador: Diego Penha · Ciência da Computação — IFSULDEMINAS, Câmpus 
 
 **Na tela**: três partes (eficiência, superioridade, métrica composta); autoconfronto e confronto direto; jogo justo: χ² por cor, p ≥ 0,37.
 
-**Fala**: "A hipótese tinha três partes. Eficiência: o Art3miz gastaria bem menos que a heurística sem jogar pior. Superioridade: venceria mais quando enfrentasse as outras. E que uma nota composta mostraria diferenças que a vitória sozinha não mostra. Testei de dois jeitos: três cópias da mesma IA, o autoconfronto, e IAs diferentes na mesma partida, o confronto direto. Antes, provei que o jogo é justo: com cópias iguais, nenhuma cor venceu mais que as outras — o teste qui-quadrado deu p acima de 0,37 em todos os casos."
+**Fala**: "A hipótese tinha três partes. Eficiência: o Art3miz gastaria bem menos que a heurística sem jogar pior. Superioridade: venceria mais quando enfrentasse as outras. E que uma nota composta mostraria diferenças que a vitória sozinha não mostra. Testei de dois jeitos: três cópias da mesma IA, o autoconfronto, e IAs diferentes na mesma partida, o confronto direto. Antes, conferi o jogo: com cópias iguais, não encontrei evidência de que alguma cor seja favorecida — o qui-quadrado deu p acima de 0,37 nos quatro modelos que vencem."
 
 ---
 
-## Slide 9 — A primeira ideia não economizou nada (0:45)
+## Slide 9 — A primeira ideia não economizou nada (0:50)
 
 **Na tela**: S(a) = V(a) − λ·C(a); gastou o mesmo (~1.300 operações); rosca: achar o caminho 76% · visão 12% · dar notas 12%.
 
-**Fala**: "A primeira ideia foi a óbvia: descontar da nota de cada jogada o custo de avaliá-la — S igual a V menos lambda vezes C. Não economizou nada. Primeiro, porque toda jogada custa quase o mesmo, então o desconto não muda a escolha. Segundo, porque, medindo, descobri que 76% do custo nem está em avaliar jogadas: está em calcular por onde andar. Esse resultado negativo é uma das contribuições do trabalho."
+**Fala**: "A primeira ideia foi a óbvia: descontar da nota de cada jogada o custo de avaliá-la — S igual a V menos lambda vezes C. Não economizou nada. Primeiro, porque, para dar a nota, a IA já pagou o custo; e, como toda jogada custa quase o mesmo, o desconto nem muda a escolha. Segundo, porque, medindo, descobri que 76% do custo da heurística nem está em avaliar jogadas: está em calcular por onde andar. Esse resultado negativo é uma das contribuições do trabalho."
 
 ---
 
-## Slide 10 — Art3miz: antes de pensar, decide se vale a pena (0:55)
+## Slide 10 — Art3miz: antes de pensar, decide se vale a pena (1:05)
 
-**Na tela**: losango de decisão → pensa a fundo (~25 operações) ou passo guloso (3 a 6); regra com λ = 0,005; HORVITZ, 1987; RUSSELL; WEFALD, 1991.
+**Na tela**: losango (inimigo à vista, e perto ou ferido?) → pensa a fundo ou passo guloso (3 a 6 operações); regra com λ = 0,005; HORVITZ, 1987; RUSSELL; WEFALD, 1991.
 
-**Fala**: "Então levei a decisão para o metanível, uma ideia de Horvitz e de Russell e Wefald: decidir se vale a pena pensar antes de pensar. O Art3miz soma o que está em jogo — inimigos à vista, distância e vida perdida — e compara com um preço de pensar, o lambda. Com vida cheia, ele só pensa se o inimigo estiver a até três casas. Quando pensa, avalia todas as posições; quando não, dá o passo guloso: anda direto para o objetivo, com 3 a 6 operações em vez de 25. É uma aproximação barata: não calcula quanto pensar mudaria a decisão."
+**Fala**: "Então levei a decisão para o metanível, uma ideia de Horvitz e de Russell e Wefald: decidir se vale a pena pensar antes de pensar. O Art3miz soma o que está em jogo — inimigos à vista, distância e vida perdida — e compara com um preço de pensar, o lambda. Com vida cheia, ele só pensa se o inimigo estiver a até três casas. Quando pensa, avalia todas as posições; quando não, dá o passo guloso: anda direto para o objetivo, com 3 a 6 operações para andar, em vez de cerca de 25 da busca completa. Sem inimigo à vista, ele nunca pensa. É uma aproximação barata: não calcula quanto pensar mudaria a decisão."
 
 ---
 
@@ -113,15 +113,15 @@ Coorientador: Diego Penha · Ciência da Computação — IFSULDEMINAS, Câmpus 
 
 **Na tela**: gráfico de custo; −51%; nota 0,497 com IC 95%; ressalva do custo por decisão; diferenças pareadas por bootstrap.
 
-**Fala**: "Primeiro resultado, com três cópias de cada IA, mil partidas cada. Todas vencem cerca de um terço, pela simetria; o que as separa é o custo. O Art3miz teve a maior nota, 0,497, com intervalo de confiança que não se sobrepõe ao da heurística, e gastou 51% menos que ela. Ressalva: por decisão, ele gasta um pouco mais que a reativa; sai mais barato por partida porque termina as partidas antes."
+**Fala**: "Primeiro resultado, com três cópias de cada IA, mil partidas cada. As IAs que jogam de verdade vencem cerca de um terço, pela simetria, e a Aleatória só empata; o que as separa é o custo. O Art3miz teve a maior nota, 0,497, com intervalo de confiança que não se sobrepõe ao da heurística, e gastou 51% menos que ela. Ressalva: por decisão, ele gasta um pouco mais que a reativa; sai mais barato por partida porque termina as partidas antes."
 
 ---
 
 ## Slide 13 — Resultado 2: no confronto direto, o Art3miz perde (0:50)
 
-**Na tela**: vitórias 22,5% × 33,9% × 33,0%; recebe mais dano; custo; quatro correções; repetido em 25×25 e 60×60; χ² e Holm.
+**Na tela**: vitórias 23% × 34% × 33%; recebe mais dano; custo; quatro correções; repetido em 25×25 e 60×60; χ² e Holm.
 
-**Fala**: "Segundo resultado: as três IAs na mesma partida. Aqui o Art3miz vence menos: 23% contra 34 e 33, diferença significativa no qui-quadrado e nos testes com correção de Holm. Ele ataca igual, mas recebe mais dano. Gasta menos que a heurística, mas não menos que a reativa. Tentei consertar de quatro jeitos e repeti em mapas menores e maiores: o resultado não mudou. Como contra cópias a vitória é garantida pela simetria, este é o teste de verdade, e a hipótese não passa."
+**Fala**: "Segundo resultado: as três IAs na mesma partida. Aqui o Art3miz vence menos: 23% contra 34 e 33, diferença significativa no qui-quadrado e nos testes com correção de Holm. Ele causa tanto dano quanto as outras, mas recebe mais. Gasta menos que a heurística, mas não menos que a reativa. Tentei consertar de quatro jeitos e repeti em mapas menores e maiores: o resultado não mudou. Como contra cópias cada uma vence cerca de um terço pela simetria, este é o teste de verdade, e a hipótese não passa."
 
 ---
 
@@ -133,27 +133,27 @@ Coorientador: Diego Penha · Ciência da Computação — IFSULDEMINAS, Câmpus 
 
 ---
 
-## Slide 15 — O que deu errado, limitações e próximos passos (1:15)
+## Slide 15 — O que deu errado, limitações e próximos passos (1:25)
 
 **Na tela**: três colunas: erros achados e corrigidos · limitações · em aberto e próximos passos.
 
-**Fala**: "Quero ser direto sobre o que deu errado e o que ficou em aberto. Três erros foram achados nos próprios dados e corrigidos: a primeira fórmula não economizava; a nota quase ignorava o custo; e resultados de uma versão anterior do simulador foram todos refeitos. As limitações: cada operação vale 1 — se a verificação de visão pesar 8, os 81% viram 50% e a economia sobre a heurística cai de 51 para cerca de 32%; medi o custo médio, não o pior caso; e o MCTS é simplificado. O principal ponto em aberto é por que o Art3miz perde no confronto direto: a origem provável é o deslocamento, mas a reativa com o mesmo passo não perde. Por isso, os próximos passos são registrar o dano turno a turno, medir o custo real de cada operação e tornar o lambda adaptativo."
+**Fala**: "Quero ser direto sobre o que deu errado e o que ficou em aberto. Três erros foram achados nos próprios dados e corrigidos: a primeira fórmula não economizava; a nota quase ignorava o custo; e resultados de uma versão anterior do simulador foram todos refeitos. As limitações: cada operação vale 1 — se a verificação de visão pesar 8, os 81% viram 50% e a economia sobre a heurística cai de 51 para cerca de 32%; medi o custo médio, não o pior caso; e o MCTS é simplificado. O principal ponto em aberto é por que o Art3miz perde no confronto direto: a origem provável é o deslocamento, mas a reativa com o mesmo passo não perde de forma significativa. Uma pista é o sensor de proximidade, que aponta o inimigo através das paredes: ele parece favorecer justamente quem menos delibera. Por isso, os próximos passos são registrar o dano turno a turno, medir o custo real de cada operação e tornar o lambda adaptativo."
 
 ---
 
-## Slide 16 — Conclusões: o que a hipótese mostrou (0:35)
+## Slide 16 — Conclusões: o que a hipótese mostrou (0:40)
 
-**Na tela**: três vereditos: eficiência confirmada em parte · superioridade não confirmada · métrica composta confirmada em parte; faixa “Então, qual foi a contribuição?”.
+**Na tela**: três vereditos: eficiência confirmada só em autoconfronto · superioridade não confirmada · métrica composta confirmada em parte; faixa “Então, qual foi a contribuição?”.
 
-**Fala**: "Concluindo, a hipótese. A eficiência se confirma em parte: o Art3miz gasta menos que a heurística nos dois cenários, mas não menos que a reativa. A superioridade não se confirma: no confronto direto ele vence 23%, contra 34 e 33. E a nota composta revela custo e ritmo, mas não prevê o confronto direto. Então, qual foi a contribuição?"
+**Fala**: "Concluindo, a hipótese. A eficiência se confirma só em autoconfronto: ali o Art3miz gasta 51% menos que a heurística sem jogar pior; no confronto direto ele também economiza, mas perde. A superioridade não se confirma: no confronto direto ele vence 23%, contra 34 e 33. E a nota composta revela custo e ritmo, mas não prevê o confronto direto. Então, qual foi a contribuição?"
 
 ---
 
-## Slide 17 — Se o Art3miz não venceu, qual foi a contribuição? (1:10)
+## Slide 17 — Se o Art3miz não venceu, qual foi a contribuição? (1:20)
 
 **Na tela**: a pergunta da pesquisa (não “o Art3miz é o melhor?”) e quatro linhas contribuição → para que serve: um jeito de medir · onde está o custo · o que não funciona · uma técnica que se transfere.
 
-**Fala**: "A pergunta da pesquisa nunca foi se o Art3miz é o melhor; foi como avaliar uma IA pesando qualidade e custo ao mesmo tempo. O Art3miz foi o caso de teste, e desmontá-lo respondeu essa pergunta. O trabalho entrega um jeito de medir: um ambiente neutro e reprodutível, em que qualquer IA pode ser comparada sem depender do computador. Mostra onde está o custo: 76% em achar o caminho. Mostra o que não funciona: descontar o custo de cada jogada, quando as jogadas custam igual. E encontra uma técnica que se transfere: com o passo guloso, a IA reativa ficou com nota sem diferença detectável gastando 150 operações. Por fim, a IA de maior nota perdeu no confronto direto, então avaliar IA exige as duas condições. Um resultado negativo bem medido também é conhecimento."
+**Fala**: "A pergunta da pesquisa nunca foi se o Art3miz é o melhor; foi como avaliar uma IA pesando qualidade e custo ao mesmo tempo. O Art3miz foi o caso de teste, e desmontá-lo respondeu essa pergunta. O trabalho entrega um jeito de medir: um ambiente neutro quanto a terreno, cor e ordem de jogada, e reprodutível, em que qualquer IA pode ser comparada sem depender do computador. Mostra onde está o custo: 76% do custo da heurística está em achar o caminho. Mostra o que não funciona: descontar o custo de cada jogada, porque, para dar a nota, o custo já foi pago. E encontra uma técnica que se transfere: com o passo guloso, a IA reativa ficou com nota sem diferença detectável gastando 150 operações. Por fim, a IA de maior nota perdeu no confronto direto, então avaliar IA exige as duas condições. Um resultado negativo bem medido também é conhecimento."
 
 ---
 
@@ -167,7 +167,7 @@ Coorientador: Diego Penha · Ciência da Computação — IFSULDEMINAS, Câmpus 
 
 ## Slide 19 — Agradecimentos (0:25)
 
-**Na tela**: 21 fotos (14 com a família, 7 com os amigos); Mãe Rosa · Pai Joaquim · Irmã Maria Isabel; meus amigos.
+**Na tela**: mosaico de 21 fotos (14 com a família, 7 com os amigos); Mãe Rosa · Pai Joaquim · Irmã Maria Isabel; meus amigos.
 
 **Fala**: "Antes de encerrar, quero agradecer à minha família — à minha mãe, Rosa, ao meu pai, Joaquim, e à minha irmã, Maria Isabel — e aos meus amigos, por tornarem essa caminhada mais leve."
 
