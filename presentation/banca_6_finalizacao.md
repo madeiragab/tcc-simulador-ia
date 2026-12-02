@@ -167,7 +167,7 @@ Coorientador: Diego Penha · Ciência da Computação — IFSULDEMINAS, Câmpus 
 
 ## Slide 19 — Agradecimentos (0:25)
 
-**Na tela**: dez fotos com a família e os amigos; Mãe Rosa · Pai Joaquim · Irmã Maria Isabel; meus amigos.
+**Na tela**: 21 fotos (14 com a família, 7 com os amigos); Mãe Rosa · Pai Joaquim · Irmã Maria Isabel; meus amigos.
 
 **Fala**: "Antes de encerrar, quero agradecer à minha família — à minha mãe, Rosa, ao meu pai, Joaquim, e à minha irmã, Maria Isabel — e aos meus amigos, por tornarem essa caminhada mais leve."
 
