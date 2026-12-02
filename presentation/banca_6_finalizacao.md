@@ -12,7 +12,7 @@ Coorientador: Diego Penha · Ciência da Computação — IFSULDEMINAS, Câmpus 
 ## Como usar este roteiro
 
 - **20 slides**, uma ideia por slide, contando os agradecimentos. Tempo estimado:
-  **14:35**, falando com calma. Ensaie com cronômetro.
+  **14:50**, falando com calma. Ensaie com cronômetro.
 - Cada slide tem **Na tela** (o que aparece) e **Fala** (o que falar). A fala é a
   mesma das anotações do apresentador no .pptx.
 - Não há slides de reserva: cada slide traz no rodapé a fonte (seção/tabela da
@@ -133,11 +133,11 @@ Coorientador: Diego Penha · Ciência da Computação — IFSULDEMINAS, Câmpus 
 
 ---
 
-## Slide 15 — O que deu errado, limitações e próximos passos (1:25)
+## Slide 15 — O que deu errado, limitações e o que se mantém (1:40)
 
-**Na tela**: três colunas: erros achados e corrigidos · limitações · em aberto e próximos passos.
+**Na tela**: três colunas: erros achados e corrigidos · limitações · o que se mantém; embaixo, o próximo passo: jogos maiores e de outros gêneros, medindo o tempo real.
 
-**Fala**: "Quero ser direto sobre o que deu errado e o que ficou em aberto. Três erros foram achados nos próprios dados e corrigidos: a primeira fórmula não economizava; a nota quase ignorava o custo; e resultados de uma versão anterior do simulador foram todos refeitos. As limitações: cada operação vale 1 — se a verificação de visão pesar 8, os 81% viram 50% e a economia sobre a heurística cai de 51 para cerca de 32%; medi o custo médio, não o pior caso; e o MCTS é simplificado. O principal ponto em aberto é por que o Art3miz perde no confronto direto: a origem provável é o deslocamento, mas a reativa com o mesmo passo não perde de forma significativa. Uma pista é o sensor de proximidade, que aponta o inimigo através das paredes: ele parece favorecer justamente quem menos delibera. Por isso, os próximos passos são registrar o dano turno a turno, medir o custo real de cada operação e tornar o lambda adaptativo."
+**Fala**: "Quero ser direto sobre o que deu errado e sobre o que se mantém. Três erros foram achados nos próprios dados e corrigidos: a primeira fórmula não economizava; a nota quase ignorava o custo; e resultados de uma versão anterior do simulador foram todos refeitos. As limitações: cada operação vale 1 — se a verificação de visão pesar 8, os 81% viram 50% e a economia sobre a heurística cai de 51 para cerca de 32%; medi o custo médio, não o pior caso; e o MCTS é simplificado. E o que se mantém: a derrota contra as outras IAs aparece em três tamanhos de mapa e depois de quatro correções, então não é acaso. O sensor de proximidade, que indica a direção do inimigo mesmo através das paredes, parece favorecer quem menos delibera; não isolei esse efeito nas vitórias, mas, mesmo sem ele, achar o caminho já era 84% do gasto. E o Art3miz teve a maior nota em todas as 10.000 combinações de pesos. O próximo passo é levar essa ideia a jogos maiores e de outros gêneros, onde a economia do andar direto tende a crescer, e medir o tempo real de processamento."
 
 ---
 
@@ -145,7 +145,7 @@ Coorientador: Diego Penha · Ciência da Computação — IFSULDEMINAS, Câmpus 
 
 **Na tela**: três vereditos: eficiência confirmada só em autoconfronto · superioridade não confirmada · métrica composta confirmada em parte; faixa “Então, qual foi a contribuição?”.
 
-**Fala**: "Concluindo, a hipótese. A eficiência se confirma só em autoconfronto: ali o Art3miz gasta 51% menos que a heurística sem jogar pior; no confronto direto ele também economiza, mas perde. A superioridade não se confirma: no confronto direto ele vence 23%, contra 34 e 33. E a nota composta revela custo e ritmo, mas não prevê o confronto direto. Então, qual foi a contribuição?"
+**Fala**: "Concluindo, a hipótese. A eficiência se confirma só em autoconfronto: ali o Art3miz gasta 51% menos que a heurística sem jogar pior; no confronto direto ele só gasta menos que a heurística, e perde. A superioridade não se confirma: no confronto direto ele vence 23%, contra 34 e 33. E a nota composta revela custo e ritmo, mas não prevê o confronto direto. Então, qual foi a contribuição?"
 
 ---
 
