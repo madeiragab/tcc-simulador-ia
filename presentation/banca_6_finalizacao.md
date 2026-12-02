@@ -12,7 +12,7 @@ Coorientador: Diego Penha · Ciência da Computação — IFSULDEMINAS, Câmpus 
 ## Como usar este roteiro
 
 - **20 slides**, uma ideia por slide, contando os agradecimentos. Tempo estimado:
-  **13:15**, falando com calma. Ensaie com cronômetro.
+  **13:55**, falando com calma. Ensaie com cronômetro.
 - Cada slide tem **Na tela** (o que aparece) e **Fala** (o que falar). A fala é a
   mesma das anotações do apresentador no .pptx.
 - Não há slides de reserva: cada slide traz no rodapé a fonte (seção/tabela da
@@ -133,27 +133,27 @@ Coorientador: Diego Penha · Ciência da Computação — IFSULDEMINAS, Câmpus 
 
 ---
 
-## Slide 15 — O que deu errado — e o que eu fiz (0:45)
+## Slide 15 — O que deu errado, limitações e próximos passos (1:15)
 
-**Na tela**: quatro linhas “erro → o que fiz”; a última com o mecanismo em aberto.
+**Na tela**: três colunas: erros achados e corrigidos · limitações · em aberto e próximos passos.
 
-**Fala**: "Quero ser direto sobre o que deu errado. A primeira fórmula não economizava; descobri por quê e mudei a ideia. A nota, na primeira versão, praticamente ignorava o custo; corrigi mantendo os mesmos pesos. Resultados de uma versão anterior do simulador foram todos refeitos. E o Art3miz perde no confronto direto: a origem provável é o deslocamento dele, mas o mesmo passo na reativa não perde, então o mecanismo exato ficou em aberto."
-
----
-
-## Slide 16 — Limitações e trabalhos futuros (0:45)
-
-**Na tela**: três limitações e três trabalhos futuros.
-
-**Fala**: "As principais limitações: cada operação vale 1 — se a verificação de visão pesar 8, os 81% viram 50% e a economia sobre a heurística cai de 51 para cerca de 32%; medi o custo médio, não o pior caso por decisão; e o MCTS é simplificado. Como trabalhos futuros: medir o custo real de cada operação, registrar o dano turno a turno para achar o mecanismo da derrota, e tornar o lambda adaptativo."
+**Fala**: "Quero ser direto sobre o que deu errado e o que ficou em aberto. Três erros foram achados nos próprios dados e corrigidos: a primeira fórmula não economizava; a nota quase ignorava o custo; e resultados de uma versão anterior do simulador foram todos refeitos. As limitações: cada operação vale 1 — se a verificação de visão pesar 8, os 81% viram 50% e a economia sobre a heurística cai de 51 para cerca de 32%; medi o custo médio, não o pior caso; e o MCTS é simplificado. O principal ponto em aberto é por que o Art3miz perde no confronto direto: a origem provável é o deslocamento, mas a reativa com o mesmo passo não perde. Por isso, os próximos passos são registrar o dano turno a turno, medir o custo real de cada operação e tornar o lambda adaptativo."
 
 ---
 
-## Slide 17 — Conclusões (0:50)
+## Slide 16 — Conclusões: o que a hipótese mostrou (0:35)
 
-**Na tela**: veredito das três partes da hipótese e quatro contribuições.
+**Na tela**: três vereditos: eficiência confirmada em parte · superioridade não confirmada · métrica composta confirmada em parte; faixa “Então, qual foi a contribuição?”.
 
-**Fala**: "Concluindo. A eficiência se confirma em parte: o Art3miz gasta menos que a heurística nos dois cenários, mas não menos que a reativa. A superioridade não se confirma. E a nota composta revela custo e ritmo, mas não prevê o confronto direto. O Art3miz foi o modelo de teste: as contribuições são o ambiente neutro e reprodutível, a descoberta de que o custo está em achar o caminho, o resultado negativo da fórmula óbvia, e a ablação que mostrou que o passo guloso se transfere."
+**Fala**: "Concluindo, a hipótese. A eficiência se confirma em parte: o Art3miz gasta menos que a heurística nos dois cenários, mas não menos que a reativa. A superioridade não se confirma: no confronto direto ele vence 23%, contra 34 e 33. E a nota composta revela custo e ritmo, mas não prevê o confronto direto. Então, qual foi a contribuição?"
+
+---
+
+## Slide 17 — Se o Art3miz não venceu, qual foi a contribuição? (1:10)
+
+**Na tela**: a pergunta da pesquisa (não “o Art3miz é o melhor?”) e quatro linhas contribuição → para que serve: um jeito de medir · onde está o custo · o que não funciona · uma técnica que se transfere.
+
+**Fala**: "A pergunta da pesquisa nunca foi se o Art3miz é o melhor; foi como avaliar uma IA pesando qualidade e custo ao mesmo tempo. O Art3miz foi o caso de teste, e desmontá-lo respondeu essa pergunta. O trabalho entrega um jeito de medir: um ambiente neutro e reprodutível, em que qualquer IA pode ser comparada sem depender do computador. Mostra onde está o custo: 76% em achar o caminho. Mostra o que não funciona: descontar o custo de cada jogada, quando as jogadas custam igual. E encontra uma técnica que se transfere: com o passo guloso, a IA reativa ficou com nota sem diferença detectável gastando 150 operações. Por fim, a IA de maior nota perdeu no confronto direto, então avaliar IA exige as duas condições. Um resultado negativo bem medido também é conhecimento."
 
 ---
 
