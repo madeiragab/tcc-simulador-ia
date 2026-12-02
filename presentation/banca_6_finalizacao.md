@@ -11,156 +11,172 @@ Coorientador: Diego Penha · Ciência da Computação — IFSULDEMINAS, Câmpus 
 
 ## Como usar este roteiro
 
-- **18 slides**, uma ideia por slide, contando os agradecimentos. Tempo estimado:
-  **11:15**, falando com calma. Ensaie com cronômetro.
+- **20 slides**, uma ideia por slide, contando os agradecimentos. Tempo estimado:
+  **13:15**, falando com calma. Ensaie com cronômetro.
 - Cada slide tem **Na tela** (o que aparece) e **Fala** (o que falar). A fala é a
   mesma das anotações do apresentador no .pptx.
-- Não há slides de reserva: a fala de cada slide já explica o porquê de cada
-  escolha, de onde vem cada número e o que deu errado.
+- Não há slides de reserva: cada slide traz no rodapé a fonte (seção/tabela da
+  monografia) e as citações; a fala explica o porquê de cada escolha.
 - Todos os números vêm da monografia final.
 
 ---
 
 ## Slide 1 — Capa (0:20)
 
-**Na tela**: título, nome, orientador, coorientador, curso, 2026.
+**Na tela**: título, nome, orientador, coorientador, curso, logo do IFSULDEMINAS, 2026.
 
 **Fala**: "Boa tarde. Meu trabalho é sobre como medir se uma inteligência artificial decide bem — e quanto ela gasta para decidir."
 
 ---
 
-## Slide 2 — Duas IAs vencem igual. Qual é a melhor? (0:40)
+## Slide 2 — Vencer mais custa quanto? (0:55)
 
-**Na tela**: IA A e IA B, ambas vencem 31%; uma gasta 379 operações para decidir, a outra 2.301 (são o Art3miz e o MCTS). Faixa com a pergunta da pesquisa.
+**Na tela**: MCTS vence 38% gastando 2.795 operações por partida; Art3miz vence 24% gastando 471; faixa com a pergunta da pesquisa; fonte: Tabela 7 e MILLINGTON; FUNGE, 2009.
 
-**Fala**: "Uma IA de jogo costuma ser julgada só pela taxa de vitória. Só que duas IAs podem vencer igual e uma gastar seis vezes mais processamento que a outra — esse exemplo é real, é do meu trabalho. Então a minha pergunta foi: como medir a qualidade de uma decisão levando em conta, ao mesmo tempo, o quanto ela vale e o quanto custa produzi-la?"
-
----
-
-## Slide 3 — Construí um jogo para colocar as IAs para lutar (0:45)
-
-**Na tela**: desenho do mapa (paredes, coberturas, 3 jogadores, o leque de visão, um tiro) e três itens: 3 IAs todos contra todos · cada uma vê pouco · sem sorte.
-
-**Fala**: "Para isso, construí um jogo do zero, no motor Godot. É um combate por turnos num mapa quadriculado, com três jogadores controlados por IA. Cada um só enxerga um leque à frente, como uma lanterna — porque uma IA que vê tudo não se parece com nenhum problema real. E não existe sorte: o tiro sempre acerta e o dano é fixo. Então, se uma IA vence mais, não foi azar."
+**Fala**: "Uma IA de jogo costuma ser julgada só pela taxa de vitória. Mas vencer mais tem um preço. No meu trabalho, quando três IAs disputam a mesma partida, o MCTS vence 38% das vezes gastando quase 2.800 operações por partida; o Art3miz vence 24% gastando 471 — seis vezes menos. Qual é melhor? Depende de quanto processamento você tem. Em jogos, cada personagem tem uma fração de milissegundo para decidir, como mostram Millington e Funge. Então a minha pergunta foi: como avaliar a qualidade de uma IA considerando, ao mesmo tempo, o valor das decisões e o custo de produzi-las?"
 
 ---
 
-## Slide 4 — Medi o “custo de pensar” contando operações (0:35)
+## Slide 3 — Objetivos (0:40)
 
-**Na tela**: três ações que contam 1 operação cada: verificar se enxerga algo · examinar uma casa para achar o caminho · dar nota a uma posição.
+**Na tela**: objetivo geral em destaque e quatro objetivos específicos: construir o ambiente · implementar 5 modelos · coletar em larga escala · analisar com rigor.
 
-**Fala**: "Para medir o custo de pensar, eu não uso segundos, porque segundos dependem do computador. Eu conto operações: cada vez que a IA verifica se enxerga algo, cada casa que ela examina para descobrir por onde andar, e cada posição que ela avalia. Esse número é o mesmo em qualquer computador."
-
----
-
-## Slide 5 — Como os dados foram coletados (0:45)
-
-**Na tela**: semente → partida → planilha → estatística; 28.400 partidas; 200 mapas para ajustar e 1.000 diferentes para medir.
-
-**Fala**: "Cada mapa nasce de um número, a semente: o mesmo número gera sempre o mesmo mapa. Então todas as IAs jogam exatamente os mesmos mapas. Usei 200 mapas só para ajustar o modelo e outros mil, diferentes, só para medir — para não decorar a prova. Cada partida vira uma linha numa planilha, e no fim aplico testes estatísticos para saber se as diferenças são reais ou sorte. Foram 28 mil e 400 partidas."
+**Fala**: "O objetivo geral foi desenvolver um simulador para avaliar IAs de forma sistemática e propor um modelo de decisão que equilibre qualidade e custo, medindo o custo de forma independente do computador. Para isso, quatro objetivos específicos: construir o ambiente; implementar cinco modelos sob as mesmas regras; coletar dados em larga escala de forma reprodutível; e analisar com testes estatísticos e ablação."
 
 ---
 
-## Slide 6 — Cinco IAs comparadas (0:35)
+## Slide 4 — Construí um jogo para colocar as IAs para lutar (0:50)
 
-**Na tela**: Aleatória · Reativa · Heurística · MCTS · Art3miz 0.1 (meu modelo), da mais simples e barata à mais elaborada e cara.
+**Na tela**: desenho do mapa e três itens: 3 IAs todos contra todos · cada uma vê pouco · sem sorte; nota com RUSSELL; NORVIG, 2021.
 
-**Fala**: "Comparei cinco IAs, da mais simples à mais cara: uma que sorteia, uma de regras fixas, uma que dá nota a cada posição — a heurística —, uma que simula futuros, o MCTS, e a minha, o Art3miz. Todas jogam com as mesmas regras, então a única diferença é o jeito de decidir."
-
----
-
-## Slide 7 — O que eu queria provar (0:40)
-
-**Na tela**: hipótese 1 (eficiência) e 2 (superioridade); os dois testes: contra cópias e confronto direto.
-
-**Fala**: "Minha hipótese tinha duas partes. Primeiro, que o Art3miz gastaria bem menos que a heurística sem jogar pior. Segundo, que ele venceria mais quando enfrentasse as outras. Testei de dois jeitos: três cópias da mesma IA jogando entre si, e IAs diferentes na mesma partida. Antes disso, provei que o jogo é justo: com três cópias iguais, cada cor venceu cerca de um terço."
+**Fala**: "Construí um jogo do zero, no motor Godot. É um combate por turnos num mapa de 40 por 40 casas, com três jogadores controlados por IA. Na classificação de Russell e Norvig, o ambiente é parcialmente observável: cada um só enxerga um leque de 120 graus à frente, porque uma IA que vê tudo não se parece com nenhum problema real. E não existe sorte: o tiro sempre acerta e o dano é fixo. Então, se uma IA vence mais, não foi azar."
 
 ---
 
-## Slide 8 — A primeira ideia não economizou nada (0:35)
+## Slide 5 — Medi o custo de decidir contando operações (0:30)
 
-**Na tela**: a ideia, o resultado (~1.300 operações, igual a antes) e a rosca: achar o caminho 76% · visão 12% · dar notas 12%.
+**Na tela**: três ações que contam 1 operação cada; fórmula do custo; nota sobre a simplificação (ver Limitações).
 
-**Fala**: "A primeira ideia foi a óbvia: descontar da nota de cada jogada o custo de avaliá-la. Não economizou nada. O motivo principal: medindo, descobri que 76% do custo nem está em avaliar jogadas — está em calcular por onde andar. A fórmula mexia só numa parte pequena. Esse é o primeiro resultado do trabalho."
-
----
-
-## Slide 9 — Art3miz: antes de pensar, decide se vale a pena (1:05)
-
-**Na tela**: losango “Tem inimigo perto ou estou ferido?” → SIM: pensa a fundo (~25 operações) · NÃO: passo guloso (3 a 6 operações).
-
-**Fala**: "Então mudei a pergunta. O Art3miz pergunta, a cada turno: vale a pena pensar agora? Ele soma o que está em jogo — quantos inimigos vê, quão perto estão e quanta vida já perdeu — e compara com o preço de pensar, que é ajustável. Na prática: com vida cheia, ele só pensa se o inimigo estiver a até três casas; sem inimigo à vista, nunca pensa. Quando pensa, avalia todas as posições, como a heurística. Quando não, anda direto para o objetivo olhando só o próprio caminho — o que chamo de passo guloso: de 3 a 6 operações em vez de 25. Essa ideia de pensar sobre o próprio pensar se chama metarraciocínio."
+**Fala**: "Para medir o custo de decidir, eu não uso segundos, porque segundos dependem do computador. Eu conto operações: cada verificação de visão, cada casa examinada para achar o caminho e cada posição avaliada. Cada uma vale 1 — é uma simplificação, e mostro o efeito dela nas limitações."
 
 ---
 
-## Slide 10 — Como medi “jogar bem”: uma nota de 0 a 1 (0:40)
+## Slide 6 — Como os dados foram coletados (0:40)
 
-**Na tela**: rosca dos pesos: vitória 30% · dano 20% · cobertura 20% · rapidez 20% · custo 10%.
+**Na tela**: semente → partida → planilha → estatística; 28.400 partidas (11.000 oficiais + 17.400 complementares); 200 mapas para ajustar, 1.000 para medir; n = 1.000 por condição.
 
-**Fala**: "Para medir jogar bem além de vencer, criei uma nota de zero a um. Só a vitória não serve, porque contra cópias todas vencem um terço. Vitória pesa 30%; dano, cobertura e rapidez, 20% cada; e custo, 10%, para contar sem dominar a nota. Os pesos são escolha minha, então testei 10 mil combinações diferentes de pesos, e o Art3miz ficou em primeiro em todas."
-
----
-
-## Slide 11 — Resultado 1: contra cópias, o Art3miz gasta menos (0:40)
-
-**Na tela**: gráfico de operações por partida (Aleatória 2.323 · MCTS 2.301 · Heurística 777 · Reativa 437 · Art3miz 379); −51%; nota 0,497.
-
-**Fala**: "Primeiro resultado, com três cópias de cada IA, mil partidas cada. Todas vencem cerca de um terço — é a simetria. O que as separa é o custo. O Art3miz tem a maior nota e gasta metade da heurística, e o teste estatístico confirma a diferença. Um detalhe honesto: cada decisão dele não é mais barata que a da reativa; ele sai mais barato porque termina as partidas antes."
+**Fala**: "Cada mapa nasce de um número, a semente, então todas as IAs jogam exatamente os mesmos mapas. Usei 200 mapas só para ajustar e outros mil, diferentes, só para medir — para não decorar a prova. Cada condição tem mil partidas, e cada partida vira uma linha de dados. No total foram 28 mil e 400 partidas: 11 mil do experimento oficial e 17 mil e 400 complementares."
 
 ---
 
-## Slide 12 — Resultado 2: na mesma partida, o Art3miz perde (0:50)
+## Slide 7 — Cinco IAs comparadas (0:40)
 
-**Na tela**: vitórias: Art3miz 23% · Heurística 34% · Reativa 33%; recebe mais dano; não é o mais barato aqui; tentei consertar 4 vezes.
+**Na tela**: Aleatória · Reativa · Heurística (Utility AI) · MCTS simplificado · Art3miz 0.1 (modelo de teste).
 
-**Fala**: "Segundo resultado: as três IAs na mesma partida. Aqui o Art3miz vence menos: 23% contra 34 e 33, e o teste estatístico confirma. Ele ataca tanto quanto as outras, mas recebe mais dano. Gasta menos que a heurística, mas não menos que a reativa. Tentei consertar de quatro jeitos — pensar sempre, corrigir um defeito de mira, trocar os pesos — e nenhum mudou o resultado. Como contra cópias a vitória é garantida pela simetria, este é o teste de verdade. E a hipótese não passa."
-
----
-
-## Slide 13 — Resultado 3: a economia vem do jeito barato de andar (0:35)
-
-**Na tela**: barra 81% passo guloso / 19% decidir quando pensar; reativa com passo guloso: mesma nota, 60% menos.
-
-**Fala**: "Terceiro resultado. O Art3miz tem dois jeitos de economizar, então desliguei um de cada vez. 81% da economia vem do passo guloso, o jeito barato de andar. E quando dei o passo guloso para a IA de regras fixas, ela ficou tão boa quanto o Art3miz, gastando 60% menos: 150 operações contra 379."
+**Fala**: "Comparei cinco IAs, da mais simples à mais cara: uma que sorteia; uma de regras fixas; a heurística, que é a técnica de Utility AI usada em jogos comerciais; um MCTS simplificado, com 60 iterações, que serve de referência de custo alto; e o Art3miz, o modelo de teste deste trabalho. Todas jogam com as mesmas regras, então a única diferença é o jeito de decidir."
 
 ---
 
-## Slide 14 — O que deu errado — e o que eu fiz (0:40)
+## Slide 8 — Hipótese (0:50)
 
-**Na tela**: quatro linhas “erro → o que fiz”.
+**Na tela**: três partes (eficiência, superioridade, métrica composta); autoconfronto e confronto direto; jogo justo: χ² por cor, p ≥ 0,37.
 
-**Fala**: "Quero ser direto sobre o que deu errado. A primeira fórmula não funcionou. A nota, na primeira versão, praticamente ignorava o custo; corrigi mantendo os mesmos pesos. Os números da Banca 5 eram de uma versão antiga do jogo; refiz tudo. E o Art3miz perde no confronto direto: sei que vem do passo guloso, mas não descobri o mecanismo exato."
-
----
-
-## Slide 15 — Conclusões (0:40)
-
-**Na tela**: eficiência só contra cópias · superioridade não confirmada · três descobertas.
-
-**Fala**: "Concluindo. A hipótese de eficiência se confirma só contra cópias de si mesmo, e a de superioridade não se confirma. Mas a pesquisa encontrou três coisas: que o custo de decidir está em calcular por onde andar; que uma nota medida num cenário não prevê o outro; e que uma regra igual para todos pode favorecer um estilo de IA. Foi desmontando o Art3miz que eu achei o que importa."
+**Fala**: "A hipótese tinha três partes. Eficiência: o Art3miz gastaria bem menos que a heurística sem jogar pior. Superioridade: venceria mais quando enfrentasse as outras. E que uma nota composta mostraria diferenças que a vitória sozinha não mostra. Testei de dois jeitos: três cópias da mesma IA, o autoconfronto, e IAs diferentes na mesma partida, o confronto direto. Antes, provei que o jogo é justo: com cópias iguais, nenhuma cor venceu mais que as outras — o teste qui-quadrado deu p acima de 0,37 em todos os casos."
 
 ---
 
-## Slide 16 — Agradecimentos: minha família (0:25)
+## Slide 9 — A primeira ideia não economizou nada (0:45)
 
-**Na tela**: três fotos com a família; Mãe Rosa · Pai Joaquim · Irmã Maria Isabel.
+**Na tela**: S(a) = V(a) − λ·C(a); gastou o mesmo (~1.300 operações); rosca: achar o caminho 76% · visão 12% · dar notas 12%.
 
-**Fala**: "Antes de encerrar, quero agradecer à minha família: à minha mãe, Rosa, ao meu pai, Joaquim, e à minha irmã, Maria Isabel. Obrigado por acreditarem em mim e por estarem comigo em cada etapa até aqui."
-
----
-
-## Slide 17 — Agradecimentos: meus amigos (0:15)
-
-**Na tela**: sete fotos com os amigos e a frase de agradecimento.
-
-**Fala**: "Aos meus amigos, por tornarem essa caminhada mais leve, nos dias bons e nos difíceis."
+**Fala**: "A primeira ideia foi a óbvia: descontar da nota de cada jogada o custo de avaliá-la — S igual a V menos lambda vezes C. Não economizou nada. Primeiro, porque toda jogada custa quase o mesmo, então o desconto não muda a escolha. Segundo, porque, medindo, descobri que 76% do custo nem está em avaliar jogadas: está em calcular por onde andar. Esse resultado negativo é uma das contribuições do trabalho."
 
 ---
 
-## Slide 18 — IFSULDEMINAS, professores e encerramento (0:30)
+## Slide 10 — Art3miz: antes de pensar, decide se vale a pena (0:55)
+
+**Na tela**: losango de decisão → pensa a fundo (~25 operações) ou passo guloso (3 a 6); regra com λ = 0,005; HORVITZ, 1987; RUSSELL; WEFALD, 1991.
+
+**Fala**: "Então levei a decisão para o metanível, uma ideia de Horvitz e de Russell e Wefald: decidir se vale a pena pensar antes de pensar. O Art3miz soma o que está em jogo — inimigos à vista, distância e vida perdida — e compara com um preço de pensar, o lambda. Com vida cheia, ele só pensa se o inimigo estiver a até três casas. Quando pensa, avalia todas as posições; quando não, dá o passo guloso: anda direto para o objetivo, com 3 a 6 operações em vez de 25. É uma aproximação barata: não calcula quanto pensar mudaria a decisão."
+
+---
+
+## Slide 11 — Como medi “jogar bem”: uma nota de 0 a 1 (0:30)
+
+**Na tela**: rosca dos pesos (30/20/20/20/10) e a fórmula do StrategicScore.
+
+**Fala**: "Para medir jogar bem além de vencer, usei uma nota de zero a um: vitória pesa 30%; dano, cobertura e rapidez, 20% cada; custo, 10%. Os pesos são escolha minha, então testei 10 mil combinações aleatórias; em autoconfronto, o Art3miz ficou em primeiro em todas."
+
+---
+
+## Slide 12 — Resultado 1: em autoconfronto, gasta menos (0:45)
+
+**Na tela**: gráfico de custo; −51%; nota 0,497 com IC 95%; ressalva do custo por decisão; diferenças pareadas por bootstrap.
+
+**Fala**: "Primeiro resultado, com três cópias de cada IA, mil partidas cada. Todas vencem cerca de um terço, pela simetria; o que as separa é o custo. O Art3miz teve a maior nota, 0,497, com intervalo de confiança que não se sobrepõe ao da heurística, e gastou 51% menos que ela. Ressalva: por decisão, ele gasta um pouco mais que a reativa; sai mais barato por partida porque termina as partidas antes."
+
+---
+
+## Slide 13 — Resultado 2: no confronto direto, o Art3miz perde (0:50)
+
+**Na tela**: vitórias 22,5% × 33,9% × 33,0%; recebe mais dano; custo; quatro correções; repetido em 25×25 e 60×60; χ² e Holm.
+
+**Fala**: "Segundo resultado: as três IAs na mesma partida. Aqui o Art3miz vence menos: 23% contra 34 e 33, diferença significativa no qui-quadrado e nos testes com correção de Holm. Ele ataca igual, mas recebe mais dano. Gasta menos que a heurística, mas não menos que a reativa. Tentei consertar de quatro jeitos e repeti em mapas menores e maiores: o resultado não mudou. Como contra cópias a vitória é garantida pela simetria, este é o teste de verdade, e a hipótese não passa."
+
+---
+
+## Slide 14 — Resultado 3: a economia vem do andar barato (0:40)
+
+**Na tela**: barra 81% / 19%; reativa com passo guloso: sem diferença detectável, 150 × 379 operações.
+
+**Fala**: "Terceiro resultado, a ablação: desliguei uma parte de cada vez. 81% da economia vem do passo guloso, o jeito barato de andar. E quando dei o passo guloso para a IA de regras fixas, a nota dela ficou sem diferença detectável da do Art3miz, gastando 150 operações contra 379. Ou seja, o andar barato é uma técnica que se transfere."
+
+---
+
+## Slide 15 — O que deu errado — e o que eu fiz (0:45)
+
+**Na tela**: quatro linhas “erro → o que fiz”; a última com o mecanismo em aberto.
+
+**Fala**: "Quero ser direto sobre o que deu errado. A primeira fórmula não economizava; descobri por quê e mudei a ideia. A nota, na primeira versão, praticamente ignorava o custo; corrigi mantendo os mesmos pesos. Resultados de uma versão anterior do simulador foram todos refeitos. E o Art3miz perde no confronto direto: a origem provável é o deslocamento dele, mas o mesmo passo na reativa não perde, então o mecanismo exato ficou em aberto."
+
+---
+
+## Slide 16 — Limitações e trabalhos futuros (0:45)
+
+**Na tela**: três limitações e três trabalhos futuros.
+
+**Fala**: "As principais limitações: cada operação vale 1 — se a verificação de visão pesar 8, os 81% viram 50% e a economia sobre a heurística cai de 51 para cerca de 32%; medi o custo médio, não o pior caso por decisão; e o MCTS é simplificado. Como trabalhos futuros: medir o custo real de cada operação, registrar o dano turno a turno para achar o mecanismo da derrota, e tornar o lambda adaptativo."
+
+---
+
+## Slide 17 — Conclusões (0:50)
+
+**Na tela**: veredito das três partes da hipótese e quatro contribuições.
+
+**Fala**: "Concluindo. A eficiência se confirma em parte: o Art3miz gasta menos que a heurística nos dois cenários, mas não menos que a reativa. A superioridade não se confirma. E a nota composta revela custo e ritmo, mas não prevê o confronto direto. O Art3miz foi o modelo de teste: as contribuições são o ambiente neutro e reprodutível, a descoberta de que o custo está em achar o caminho, o resultado negativo da fórmula óbvia, e a ablação que mostrou que o passo guloso se transfere."
+
+---
+
+## Slide 18 — Principais referências (0:15)
+
+**Na tela**: nove referências em ABNT.
+
+**Fala**: "Estas são as principais referências que fundamentam o trabalho; a lista completa está na monografia."
+
+---
+
+## Slide 19 — Agradecimentos (0:25)
+
+**Na tela**: dez fotos com a família e os amigos; Mãe Rosa · Pai Joaquim · Irmã Maria Isabel; meus amigos.
+
+**Fala**: "Antes de encerrar, quero agradecer à minha família — à minha mãe, Rosa, ao meu pai, Joaquim, e à minha irmã, Maria Isabel — e aos meus amigos, por tornarem essa caminhada mais leve."
+
+---
+
+## Slide 20 — IFSULDEMINAS, professores e encerramento (0:25)
 
 **Na tela**: logo do IFSULDEMINAS; agradecimento ao Câmpus Muzambinho e aos professores; “Obrigado! Perguntas?” e o link do repositório.
 
-**Fala**: "Ao IFSULDEMINAS, Câmpus Muzambinho, pelas oportunidades e por toda a estrutura. Aos professores, em especial ao meu orientador, professor Ricardo Martins, e ao meu coorientador, Diego Penha. Tudo do trabalho está público: o código, os dados e uma demonstração que roda no navegador. Obrigado."
+**Fala**: "Ao IFSULDEMINAS, Câmpus Muzambinho, pelas oportunidades e por toda a estrutura. Aos professores, em especial ao meu orientador, professor Ricardo Martins, e ao meu coorientador, Diego Penha. O código, os dados e uma demonstração estão públicos. Obrigado."
 
 ---
