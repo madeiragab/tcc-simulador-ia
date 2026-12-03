@@ -1,0 +1,23 @@
+lam_0 | 200 tuning lambda=0 verde=art3miz vermelho=reativa azul=reativa | runs/2026-11-23_00-32-37_tuning_200 
+lam_0.002 | 200 tuning lambda=0.002 verde=art3miz vermelho=reativa azul=reativa | runs/2026-11-23_00-36-06_tuning_200 
+art3miz_auto | verde=art3miz vermelho=art3miz azul=art3miz | runs/2026-11-23_00-30-24_benchmark_1000 
+lam_0.005 | 200 tuning lambda=0.005 verde=art3miz vermelho=reativa azul=reativa | runs/2026-11-23_00-39-35_tuning_200 
+lam_0.01 | 200 tuning lambda=0.01 verde=art3miz vermelho=reativa azul=reativa | runs/2026-11-23_00-42-53_tuning_200 
+reat_auto | verde=reativa vermelho=reativa azul=reativa | runs/2026-11-23_00-30-33_benchmark_1000 
+oficial_direto | verde=art3miz vermelho=heuristica azul=reativa | runs/2026-11-23_00-30-19_benchmark_1000 
+lam_0.02 | 200 tuning lambda=0.02 verde=art3miz vermelho=reativa azul=reativa | runs/2026-11-23_00-45-58_tuning_200 
+pesospad_direto | 1000 benchmark turnos pesos=padrao verde=art3miz vermelho=heuristica azul=reativa | runs/2026-11-23_00-32-41_benchmark_1000 
+lambda0_auto | lambda=0 verde=art3miz vermelho=art3miz azul=art3miz | runs/2026-11-23_00-40-35_benchmark_1000 
+lam_0.05 | 200 tuning lambda=0.05 verde=art3miz vermelho=reativa azul=reativa | runs/2026-11-23_00-48-45_tuning_200 
+heur_auto | verde=heuristica vermelho=heuristica azul=heuristica | runs/2026-11-23_00-30-28_benchmark_1000 
+heur_tuning | 200 tuning verde=heuristica vermelho=reativa azul=reativa | runs/2026-11-23_00-51-47_tuning_200 
+pesospad_auto | 1000 benchmark turnos pesos=padrao verde=art3miz vermelho=art3miz azul=art3miz | runs/2026-11-23_00-50-32_benchmark_1000 
+reatgul_direto | verde=art3miz vermelho=heuristica azul=reativa_gulosa | runs/2026-11-23_00-48-23_benchmark_1000 
+reatgul_auto | verde=reativa_gulosa vermelho=reativa_gulosa azul=reativa_gulosa | runs/2026-11-23_00-54-01_benchmark_1000 
+lambda0_direto | lambda=0 verde=art3miz vermelho=heuristica azul=reativa | runs/2026-11-23_00-48-35_benchmark_1000 
+fixgat_direto | fix_alvo=1 gatilho=exposicao verde=art3miz vermelho=heuristica azul=reativa | runs/2026-11-23_00-51-32_benchmark_1000 
+fixgat_auto | fix_alvo=1 gatilho=exposicao verde=art3miz vermelho=art3miz azul=art3miz | runs/2026-11-23_01-01-25_benchmark_1000 
+fixgat_mcts | fix_alvo=1 gatilho=exposicao verde=mcts vermelho=art3miz azul=heuristica | runs/2026-11-23_01-01-21_benchmark_1000 
+oficial_direto_log | verde=art3miz vermelho=heuristica azul=reativa | runs/2026-11-23_01-01-10_benchmark_1000 
+fixalvo_direto | fix_alvo=1 verde=art3miz vermelho=heuristica azul=reativa | runs/2026-11-23_01-08-21_benchmark_1000 
+fixalvo_direto_log | fix_alvo=1 verde=art3miz vermelho=heuristica azul=reativa | runs/2026-11-23_01-19-35_benchmark_1000 

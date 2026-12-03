@@ -1,0 +1,11 @@
+jogador,modelo_ia,janela,w_vida,w_cobertura,w_proximidade,w_risco,pontos_media_janela,decisao
+verde,heuristica,1,0.1000,0.3000,0.5000,-0.2000,-0.680,adotado
+verde,heuristica,2,0.0980,0.2523,0.4737,-0.2274,-0.920,revertido
+verde,heuristica,3,0.1024,0.3121,0.5456,-0.1560,-0.600,adotado
+verde,heuristica,4,0.1482,0.2927,0.5358,-0.1639,-0.600,revertido
+verde,heuristica,5,0.0661,0.3481,0.5024,-0.1973,-1.000,revertido
+verde,heuristica,6,0.1318,0.2937,0.5573,-0.1290,-1.160,revertido
+verde,heuristica,7,0.0814,0.2987,0.5400,-0.1493,-1.240,revertido
+verde,heuristica,8,0.1066,0.2882,0.5212,-0.1624,-1.640,revertido
+vermelho,reativa,,,,,,,sem_aprendizado
+azul,reativa,,,,,,,sem_aprendizado
