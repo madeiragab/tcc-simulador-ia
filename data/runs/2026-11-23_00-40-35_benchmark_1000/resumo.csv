@@ -1,0 +1,4 @@
+jogador,modelo_ia,partidas,pontos_total,pontos_media,win_rate,damage_ratio_media,damage_ratio_dp,cover_usage_media,cover_usage_dp,turns_to_victory_media,efficiency,custo_medio,custo_dp,strategic_score
+verde,art3miz_0.1,1000,-986,-0.9860,0.3120,4.8039,10.1860,0.1063,0.1398,32.92,0.670809,453.12,376.42,0.483384
+vermelho,art3miz_0.1,1000,-1088,-1.0880,0.2950,4.4388,10.0586,0.1174,0.1488,33.86,0.661393,457.86,398.15,0.476080
+azul,art3miz_0.1,1000,-926,-0.9260,0.3220,4.6303,10.0488,0.1227,0.1599,32.41,0.675929,457.58,385.97,0.489411

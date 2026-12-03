@@ -1,0 +1,4 @@
+jogador,modelo_ia,partidas,pontos_total,pontos_media,win_rate,damage_ratio_media,damage_ratio_dp,cover_usage_media,cover_usage_dp,turns_to_victory_media,efficiency,custo_medio,custo_dp,strategic_score
+verde,heuristica,200,-196,-0.9800,0.3050,4.2065,9.3042,0.0970,0.1387,42.11,0.578875,759.80,561.79,0.445089
+vermelho,reativa,200,-202,-1.0100,0.3000,5.4299,11.7413,0.0831,0.1591,40.84,0.591646,445.59,448.62,0.463017
+azul,reativa,200,-202,-1.0100,0.3000,6.7635,14.3905,0.0619,0.1113,40.62,0.593797,475.56,485.21,0.463151
